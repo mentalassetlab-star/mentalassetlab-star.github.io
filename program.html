@@ -15,7 +15,7 @@
 <style>
 body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;background:#f4f6f8;color:#203547}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;margin-bottom:10px}section{padding:16px;border-radius:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}button,input,select{font-size:14px;padding:8px 11px}nav button,.light,.strip button,.switch button{background:white;color:#365365;border:1px solid #cfdae0}button:hover{box-shadow:0 0 0 2px #80c9ac}button.active,.strip button.active{background:#00835f;color:white;border-color:#00835f}h1{font-size:20px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{margin:6px 0 10px}small{font-size:12px}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}.strip{display:flex;gap:5px;overflow:auto;padding:4px 2px 10px}.strip button{white-space:nowrap}.filters input{width:100%}#unitList{overflow:auto;max-height:640px;margin-top:10px}#unitList button{display:block;text-align:left;line-height:1.6;width:100%;background:white;color:#19364a;border-radius:0;border-top:1px solid #e0e9ed;padding:11px 7px}#unitList button.active{background:#e3f6ef;border-left:4px solid #00835f}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:12px 0}.metric{background:#f2f6f9;border-radius:9px;padding:10px 12px}.metric strong{display:block;font-size:19px;letter-spacing:-.5px}.metric:first-child strong{color:#cb493d}.metric:nth-child(2) strong{color:#2166ac}.metric:nth-child(3) strong{color:#00795b}.thin{color:#637887;font-size:12px}.quote{margin-top:15px;padding:14px;border-radius:10px;background:#f1f8f5}.quote input{width:114px}.quote #qdate{width:155px}#focus{padding:9px 12px;border-left:4px solid #018760;background:#eef8f4;min-height:42px}#plot{min-width:0;width:100%}#plot svg{width:100%;height:auto;display:block}#plot circle{cursor:pointer}#plot circle:hover{stroke:#102c44;stroke-width:2}#ratio .grid{grid-template-columns:1fr 1fr}.side{padding:16px;background:#f2f6f9;border-radius:12px}.side input{width:100%;margin-bottom:8px}.side label{font-weight:bold}.switch{display:flex;gap:5px;flex-wrap:wrap}.lane{height:18px;background:#e1e9f0;border-radius:5px;position:relative;margin:14px 0}.lane div{background:#009372;height:100%;border-radius:5px}.lane i{position:absolute;width:3px;background:#d76a17;top:-5px;height:28px}#ratio{max-width:1080px;margin:auto}#result{font-variant-numeric:tabular-nums}#result strong{font-size:24px}#hint{color:#92571a}.compact{padding:12px;margin:12px 0}.tag{border-radius:6px;background:#dff7ed;color:#09674f;padding:4px 8px}#log{max-height:310px}#work input[type=checkbox]{accent-color:#00835f}.grid>*{min-width:0}[hidden]{display:none!important}@media(max-width:850px){.grid,#ratio .grid{grid-template-columns:1fr}#unitList{max-height:154px}section{padding:11px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style>
-<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 16:39 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
+<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 16:46 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
 <style>#panel select{width:auto}#national progress{width:100%;accent-color:#00835f;height:14px}#national .row{margin:10px 0}#allCity{background:#103449;font-weight:bold}#libraryList,#hits{max-height:315px;overflow:auto}#national th{position:sticky;top:0}#national td{padding:7px}#national h3{margin-top:16px}#national input[type=search]{width:min(440px,100%)}#liveBar{color:#006754;font-weight:600}#national .scroll{overflow:auto}#national select{max-width:100%}#mixPlot svg{min-width:620px}#national button{white-space:nowrap}</style>
 <nav id=nav><button data-page=home44 class=active>⓪ 메인</button><button data-page=work>① 단지 시세</button><button data-page=leader>② 전국 대장아파트 배율</button><button data-page=local>③ 지역 내 단지별 배율</button><button data-page=compare>④ 아파트 비교(최대 5개)</button><button data-page=invest18>⑤ 수도권 전세가율</button><button data-page=all>⑥ 전체 단지 살펴보기</button><button data-page=screen>⑦ 상승 단지 찾기</button><button data-page=supply44>⑧ 입주물량</button><button data-page=unsold44>⑨ 미분양</button><button data-page=national>⑩ 전국 데이터 관리</button><button data-page=files>⑪ Drive·자료 백업</button></nav>
 <section id="regionBar" aria-label="지역 선택 (모든 메뉴 공통)">
@@ -420,6 +420,7 @@ const clean11=ar=>(ar||[]).filter(x=>!isOutlier11(x));
 const rowKey11=x=>[x.id,x.area,x.type,x.date,x.v,x.floor,x.ct||''].join('|');
 const provisional11=m=>{if(!/^\d{4}-\d{2}$/.test(m||''))return false;const n=new Date(),p=new Date(n.getFullYear(),n.getMonth()-1,1),s=p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0');return m>=s};
 function rep52(a){a=clean11(a).slice().sort((x,y)=>x.date.localeCompare(y.date));if(!a.length)return null;const ref=a[a.length-1].date;const from52=mo=>{const d=new Date(ref+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-mo);return d.toISOString().slice(0,10)};let win=[],months=6;for(const mo of [6,12]){months=mo;win=a.filter(x=>x.date>from52(mo));if(win.length>=3||mo===12)break}const vs=win.map(x=>x.v).sort((x,y)=>x-y),i=Math.floor(vs.length/2);const v=(vs[i]+vs[vs.length-1-i])/2;const yr=a.filter(x=>x.date>from52(12));const mx=yr.reduce((p,x)=>x.v>(p?p.v:0)?x:p,null);const special=(mx&&win.length>=3&&mx.v>=v*1.3)?{v:mx.v,date:mx.date,floor:mx.floor||''}:null;return {v,n:win.length,months,date:ref,special};}window.repN52=function(x){return x?'<br><small>최근 '+x.months+'개월 '+x.n+'건</small>':''};window.repBadge52=function(x){return x&&x.special?' <span class="badge low" title="최근 12개월 최고 거래가 대표 중앙값보다 30% 이상 높습니다. 펜트하우스 등 특수세대일 수 있어 대표가격은 중앙값으로 잡고, 거래 자체는 지우지 않습니다.">특수세대 의심 '+won(x.special.v)+' ('+x.special.date+')</span>':''};
+function mergePyeong52(list){const by=new Map();for(const g of list||[]){const p=(typeof parseUnitName==='function')?parseUnitName(g.name):{umd:'',apt:g.name,jibun:''};const k=p.umd+'|'+p.apt+'|'+(p.jibun||'');if(!by.has(k))by.set(k,[]);by.get(k).push(g)}const out=[];for(const items of by.values()){const sorted=items.slice().sort((a,b)=>a.area-b.area),clusters=[];for(const g of sorted){const last=clusters[clusters.length-1];if(last&&(g.area-last[0].area<=1.0||pyeong12(g.area)===pyeong12(last[0].area)))last.push(g);else clusters.push([g])}for(const cl of clusters){if(cl.length===1){out.push(cl[0]);continue}const rep=cl.slice().sort((a,b)=>((b.m?b.m.length:0)+(b.r?b.r.length:0))-((a.m?a.m.length:0)+(a.r?a.r.length:0)))[0];const byDate=(x,y)=>x.date.localeCompare(y.date);out.push(Object.assign({},rep,{m:cl.flatMap(g=>g.m||[]).sort(byDate),r:cl.flatMap(g=>g.r||[]).sort(byDate),s:cl.flatMap(g=>g.s||[]).sort(byDate),_areas14:[...new Set(cl.flatMap(g=>g._areas14||[g.area]))].sort((a,b)=>a-b),_ids14:cl.flatMap(g=>g._ids14||[g.name]),_orig46:cl.flatMap(g=>g._orig46||[]),_merged46:cl.some(g=>g._merged46),_base46:(cl.find(g=>g._base46)||{})._base46||''}))}}return out}window.mergePyeong52=mergePyeong52;
 function latest(a){a=clean11(a);if(!a.length)return null;const date=a[a.length-1].date,v=a.filter(x=>x.date===date).map(x=>x.v).sort((a,b)=>a-b),i=Math.floor(v.length/2);return {date,v:(v[i]+v[v.length-1-i])/2}}
 
 /* V4.6 동 범위 표기 분리 통합: 같은 읍면동·지번·전용면적에서 단지명이
@@ -484,7 +485,7 @@ if(typeof window!=='undefined')
 function setup(data,from,to,source,region){
 start=from;end=to;let map=new Map();
 for(const x of data){if(!map.has(x.id))map.set(x.id,{name:x.id,area:x.area,m:[],r:[],s:[]});map.get(x.id)[x.type].push(x)}
-groups=mergeDong46([...map.values()]);for(const g of groups){for(const ar of [g.m,g.r,g.s||[]])ar.sort((a,b)=>a.date.localeCompare(b.date));g.sale=latest(g.m);g.rent=latest(g.r);g.saleRep=rep52(g.m);g.rentRep=rep52(g.r);g.max=g.m.reduce((p,x)=>Math.max(p,x.v),0);g.diff=(g.max&&g.sale)?100*(g.sale.v/g.max-1):null}
+groups=mergePyeong52(mergeDong46([...map.values()]));for(const g of groups){for(const ar of [g.m,g.r,g.s||[]])ar.sort((a,b)=>a.date.localeCompare(b.date));g.sale=latest(g.m);g.rent=latest(g.r);g.saleRep=rep52(g.m);g.rentRep=rep52(g.r);g.max=g.m.reduce((p,x)=>Math.max(p,x.v),0);g.diff=(g.max&&g.sale)?100*(g.sale.v/g.max-1):null}
 groups.sort((a,b)=>(b.sale?.v||0)-(a.sale?.v||0));groups.forEach((g,i)=>g.i=i);
 const uniq11=new Set(data.map(rowKey11)).size,out11=data.filter(isOutlier11).length,lastM11=new Date(Date.parse(to)-1).toISOString().slice(0,7);
 $('status').textContent=source+'　·　'+from.slice(0,7)+' ~ '+lastM11+'　·　'+data.length.toLocaleString()+'건(고유 거래 '+uniq11.toLocaleString()+'건 · 중복 의심 '+(data.length-uniq11).toLocaleString()+'건)　·　이상치 '+out11.toLocaleString()+'건은 중앙값·배율 계산에서 제외'+(provisional11(lastM11)?'　·　⚠ 최신월 '+lastM11+' 신고 진행 중(잠정)':'');
@@ -1857,7 +1858,7 @@ function v10UnitLink(g){
 function buildGroups(data){
   const map=new Map();
   for(const x of data){if(!map.has(x.id))map.set(x.id,{name:x.id,area:x.area,m:[],r:[],s:[]});map.get(x.id)[x.type].push(x)}
-  const out=mergeDong46([...map.values()]);
+  const out=mergePyeong52(mergeDong46([...map.values()]));
   for(const g of out){for(const ar of [g.m,g.r,g.s||[]])ar.sort((a,b)=>a.date.localeCompare(b.date));g.sale=latest(g.m);g.rent=latest(g.r);g.saleRep=rep52(g.m);g.rentRep=rep52(g.r);g.max=g.m.reduce((p,x)=>Math.max(p,x.v),0);g.diff=(g.max&&g.sale)?100*(g.sale.v/g.max-1):null}
   out.sort((a,b)=>(b.sale?.v||0)-(a.sale?.v||0));
   return out;
@@ -2755,7 +2756,7 @@ function clusterAreas14(items,getArea){
   const sorted=items.slice().sort((a,b)=>getArea(a)-getArea(b)),out=[];
   for(const it of sorted){
     const last=out[out.length-1];
-    if(last&&getArea(it)-getArea(last[0])<=1.0)last.push(it);else out.push([it]);
+    if(last&&(getArea(it)-getArea(last[0])<=1.0||pyeong12(getArea(it))===pyeong12(getArea(last[0]))))last.push(it);else out.push([it]);
   }
   return out;
 }
@@ -2781,8 +2782,7 @@ function umdList14(entries){return uniqSort14(entries.map(e=>e.umd))}
 function aptList14(entries,umd){return uniqSort14(entries.filter(e=>!umd||e.umd===umd).map(e=>e.apt))}
 function areaClusters14(entries,umd,apt){
   const list=entries.filter(e=>(!umd||e.umd===umd)&&e.apt===apt);
-  if(!areaGroup14)return list.slice().sort((a,b)=>a.area-b.area).map(e=>[e]);
-  return clusterAreas14(list,e=>e.area);
+    return clusterAreas14(list,e=>e.area);
 }
 function clusterSel14(code,cluster){
   const rep=cluster.slice().sort((a,b)=>b.count-a.count)[0];
@@ -11607,10 +11607,19 @@ window.__split51=true;
   function attach52(){
     if(typeof unit==='undefined'||!unit)return;
     var ids=[unit.name];
-    if(unit._orig46)unit._orig46.forEach(function(o){ids.push(o.id)});
+    if(unit._ids14)unit._ids14.forEach(function(id){
+      if(ids.indexOf(id)<0)ids.push(id)});
+    if(unit._orig46)unit._orig46.forEach(function(o){
+      if(ids.indexOf(o.id)<0)ids.push(o.id)});
     var region=(typeof snapshot!=='undefined'&&snapshot)?snapshot.region:'';
-    var rows=[];
-    ids.forEach(function(id){rows=rows.concat(window.__silv52.rowsFor(region,id,unit.area))});
+    var rows=[],seen52={};
+    ids.forEach(function(id){
+      /* 평형 묶음이면 타입별 면적으로 각각 조회해야 분양권이 빠지지 않는다 */
+      var m=String(id).match(/([0-9]+(?:\.[0-9]+)?)㎡/);
+      window.__silv52.rowsFor(region,id,m?parseFloat(m[1]):unit.area)
+        .forEach(function(r){
+          var k=r.date+'|'+r.v+'|'+(r.floor||'')+'|'+(r.kind52||'');
+          if(!seen52[k]){seen52[k]=1;rows.push(r)}})});
     /* setup 데이터에 type s가 직접 들어온 경우도 유지 */
     if(unit.s&&unit.s.length&&!rows.length)rows=unit.s.slice();
     rows.sort(function(a,b){return a.date.localeCompare(b.date)});
@@ -13456,8 +13465,10 @@ window.__split51=true;
       :Promise.resolve();
     return Promise.all(workers.concat([hhReady])).then(function(){
       var byComplex={};
-      Object.keys(byId).forEach(function(k){
-        var g=byId[k];
+      var mergedWide=(typeof mergePyeong52==='function')
+        ?mergePyeong52(Object.keys(byId).map(function(k){return byId[k]}))
+        :Object.keys(byId).map(function(k){return byId[k]});
+      mergedWide.forEach(function(g){
         g.m.sort(function(a,b){return a.date.localeCompare(b.date)});
         g.sale=g.m.length?g.m[g.m.length-1]:null;
         if(typeof rep52==='function'){
@@ -15691,8 +15702,22 @@ window.__split51=true;
         &&typeof groups!=='undefined'&&groups.length)unitList()}catch(e){}
     });
   }catch(e){}
-  /* 레이어가 붙기 전에 그려진 목록도 단지 한 행 형태로 맞춘다 */
+  /* 레이어가 붙기 전에 그려진 목록도 단지 한 행 형태로 맞춘다.
+     내장 저장본은 레이어보다 먼저 setup돼 타입별로 갈라져 있으므로
+     여기서 같은 평형 묶기를 한 번 적용한다. */
   try{
+    if(typeof groups!=='undefined'&&groups.length
+      &&typeof mergePyeong52==='function'){
+      groups=mergePyeong52(groups);
+      groups.forEach(function(g,i){g.i=i});
+      if(typeof unit!=='undefined'&&unit){
+        var hit52=groups.find(function(g){
+          return g.name===unit.name
+            ||(g._ids14&&g._ids14.indexOf(unit.name)>=0)});
+        if(hit52)unit=hit52;
+      }
+      if(typeof applyArea==='function')applyArea();
+    }
     if(typeof groups!=='undefined'&&groups.length
       &&typeof unitList==='function')unitList();
   }catch(e){}
