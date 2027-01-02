@@ -15,9 +15,9 @@
 <style>
 body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;background:#f4f6f8;color:#203547}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;margin-bottom:10px}section{padding:16px;border-radius:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}button,input,select{font-size:14px;padding:8px 11px}nav button,.light,.strip button,.switch button{background:white;color:#365365;border:1px solid #cfdae0}button:hover{box-shadow:0 0 0 2px #80c9ac}button.active,.strip button.active{background:#00835f;color:white;border-color:#00835f}h1{font-size:20px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{margin:6px 0 10px}small{font-size:12px}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}.strip{display:flex;gap:5px;overflow:auto;padding:4px 2px 10px}.strip button{white-space:nowrap}.filters input{width:100%}#unitList{overflow:auto;max-height:640px;margin-top:10px}#unitList button{display:block;text-align:left;line-height:1.6;width:100%;background:white;color:#19364a;border-radius:0;border-top:1px solid #e0e9ed;padding:11px 7px}#unitList button.active{background:#e3f6ef;border-left:4px solid #00835f}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:12px 0}.metric{background:#f2f6f9;border-radius:9px;padding:10px 12px}.metric strong{display:block;font-size:19px;letter-spacing:-.5px}.metric:first-child strong{color:#cb493d}.metric:nth-child(2) strong{color:#2166ac}.metric:nth-child(3) strong{color:#00795b}.thin{color:#637887;font-size:12px}.quote{margin-top:15px;padding:14px;border-radius:10px;background:#f1f8f5}.quote input{width:114px}.quote #qdate{width:155px}#focus{padding:9px 12px;border-left:4px solid #018760;background:#eef8f4;min-height:42px}#plot{min-width:0;width:100%}#plot svg{width:100%;height:auto;display:block}#plot circle{cursor:pointer}#plot circle:hover{stroke:#102c44;stroke-width:2}#ratio .grid{grid-template-columns:1fr 1fr}.side{padding:16px;background:#f2f6f9;border-radius:12px}.side input{width:100%;margin-bottom:8px}.side label{font-weight:bold}.switch{display:flex;gap:5px;flex-wrap:wrap}.lane{height:18px;background:#e1e9f0;border-radius:5px;position:relative;margin:14px 0}.lane div{background:#009372;height:100%;border-radius:5px}.lane i{position:absolute;width:3px;background:#d76a17;top:-5px;height:28px}#ratio{max-width:1080px;margin:auto}#result{font-variant-numeric:tabular-nums}#result strong{font-size:24px}#hint{color:#92571a}.compact{padding:12px;margin:12px 0}.tag{border-radius:6px;background:#dff7ed;color:#09674f;padding:4px 8px}#log{max-height:310px}#work input[type=checkbox]{accent-color:#00835f}.grid>*{min-width:0}[hidden]{display:none!important}@media(max-width:850px){.grid,#ratio .grid{grid-template-columns:1fr}#unitList{max-height:154px}section{padding:11px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style>
-<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 17:16 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
+<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:11px;color:#9fc6d8;margin-top:1px">빌드 2027-01-02 17:32 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
 <style>#panel select{width:auto}#national progress{width:100%;accent-color:#00835f;height:14px}#national .row{margin:10px 0}#allCity{background:#103449;font-weight:bold}#libraryList,#hits{max-height:315px;overflow:auto}#national th{position:sticky;top:0}#national td{padding:7px}#national h3{margin-top:16px}#national input[type=search]{width:min(440px,100%)}#liveBar{color:#006754;font-weight:600}#national .scroll{overflow:auto}#national select{max-width:100%}#mixPlot svg{min-width:620px}#national button{white-space:nowrap}</style>
-<nav id=nav><button data-page=home44 class=active>⓪ 메인</button><button data-page=work>① 단지 시세</button><button data-page=leader>② 전국 대장아파트 배율</button><button data-page=local>③ 지역 내 단지별 배율</button><button data-page=compare>④ 아파트 비교(최대 5개)</button><button data-page=invest18>⑤ 수도권 전세가율</button><button data-page=all>⑥ 전체 단지 살펴보기</button><button data-page=screen>⑦ 상승 단지 찾기</button><button data-page=supply44>⑧ 입주물량</button><button data-page=unsold44>⑨ 미분양</button><button data-page=national>⑩ 전국 데이터 관리</button><button data-page=files>⑪ Drive·자료 백업</button></nav>
+<nav id=nav><button data-page=home44 class=active>⓪ 메인</button><button data-page=work>① 단지 시세</button><button data-page=leader>② 전국 대장아파트 배율</button><button data-page=local>③ 지역 내 단지별 배율</button><button data-page=compare>④ 아파트 비교(최대 5개)</button><button data-page=invest18>⑤ 수도권 전세가율</button><button data-page=all>⑥ 전체 단지 살펴보기</button><button data-page=screen>⑦ 상승 단지 찾기</button><button data-page=supply44>⑧ 입주물량</button><button data-page=unsold44>⑨ 미분양</button><button data-page=national>⑪ 전국 데이터 관리</button><button data-page=files>⑫ Drive·자료 백업</button></nav>
 <section id="regionBar" aria-label="지역 선택 (모든 메뉴 공통)">
 <div class="rb-head"><b>지역 선택 (모든 메뉴 공통)</b>
 <span class="badge collect" id="badgeCollect" role="status">수집 중 지역 확인 중…</span>
@@ -40,7 +40,7 @@ body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;
 </section>
 <section id="nationBanner" hidden style="border-top:4px solid #d74940;background:#fff8f0;padding:14px 16px;border-radius:12px;margin-bottom:10px;border:1px solid #f0c9a8"><b>전국 실거래 데이터가 아직 불러와지지 않았습니다.</b> 지금은 내장 세종 예시만 보입니다. <span id="nationBannerMsg">아래 버튼을 누르면 Google 로그인 후 Drive 최신 기록(전국 자료)을 자동으로 불러옵니다. 몇 분 걸릴 수 있어요.</span> <button id="nationLoadBtn" type="button">전국 데이터 불러오기</button></section>
 <div id=liveBar></div><p id=notice role=status aria-live=polite></p>
-<main id=home44></main><main id=supply44 hidden></main><main id=unsold44 hidden></main><main id=national hidden><section id=panel><h2>⑩ 전국 데이터 관리 — 전국 아파트 실거래 수집</h2><div class=row><label>시·도<select id=province></select></label><label>시·군·구<select id=district></select></label><label>자동 코드<input id=region size=6 maxlength=5 readonly></label><label>마지막 계약월<input type=month id=month></label><label>조회 기간<select style="width:auto" id=span><option value=1>1개월</option><option value=3 selected>3개월</option><option value=12>1년</option><option value=36>3년</option><option value=84>7년</option><option value=120>10년</option></select></label>
+<main id=home44></main><main id=supply44 hidden></main><main id=unsold44 hidden></main><main id=national hidden><section id=panel><h2>⑪ 전국 데이터 관리 — 전국 아파트 실거래 수집</h2><div class=row><label>시·도<select id=province></select></label><label>시·군·구<select id=district></select></label><label>자동 코드<input id=region size=6 maxlength=5 readonly></label><label>마지막 계약월<input type=month id=month></label><label>조회 기간<select style="width:auto" id=span><option value=1>1개월</option><option value=3 selected>3개월</option><option value=12>1년</option><option value=36>3년</option><option value=84>7년</option><option value=120>10년</option></select></label>
 <label>일반 인증키<input type=password autocomplete=off id=key placeholder="두 종류라면 Decoding"></label><button id=load>선택 지역 조회</button><button id=stop disabled>중지</button></div>
 <div class=row style="align-items:center;margin:15px 0 6px"><button id=remember>이 브라우저에 기억</button><button id=forget style="background:#e9eff3;color:#17384e">인증키 지우기</button><b id=keyNote role=status>저장 상태 확인 중…</b></div>
 <small>개인 PC에서만 기억하세요. 암호화해 저장하지만 같은 브라우저 프로필에 접근하는 사람도 사용할 수 있습니다. 다른 키를 저장하려면 붙여넣고 기억 버튼을 다시 누르세요. 조회 시 공공데이터포털 API로만 전송합니다.</small>
@@ -69,7 +69,7 @@ body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;
 </div>
 <p id="ldSeoulInfo" role="status"></p>
 <p><button id="ldSeoulLoad" type="button" hidden>서울 데이터 불러오기 (Drive 최신 기록)</button></p>
-<small>실거래 자동 불러오기는 이 브라우저에 저장된 서울(11로 시작하는 지역 코드) 자료에서만 찾습니다. 서울 자료가 없으면 ⑩ 전국 데이터 관리에서 조회·복원한 뒤 다시 시도하거나 직접 입력하세요. 서울 기준가를 바꾸면 아래 모든 지역 배율이 자동으로 다시 계산됩니다.</small>
+<small>실거래 자동 불러오기는 이 브라우저에 저장된 서울(11로 시작하는 지역 코드) 자료에서만 찾습니다. 서울 자료가 없으면 ⑪ 전국 데이터 관리에서 조회·복원한 뒤 다시 시도하거나 직접 입력하세요. 서울 기준가를 바꾸면 아래 모든 지역 배율이 자동으로 다시 계산됩니다.</small>
 </div>
 </section>
 <section id="ldVs17Sec">
@@ -191,8 +191,8 @@ body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;
 
 <main id=screen hidden><section><h2>⑦ 상승 단지 찾기</h2><div class=row><label>분석 종료월<input type=month id=until></label><label>전용면적<select id=arFilter style="width:auto"><option value=84>84~85㎡</option><option value=59>59~60㎡</option><option value=0>전체</option></select></label><label>기간별 최소 거래 수<select style="width:auto" id=limit><option>3</option><option>5</option><option>1</option></select></label><select id=which style="width:auto"><option>매매·전세 비교 가능</option><option>매매·전세 동반 상승</option><option>전세 상승</option><option>이전 고점 돌파</option></select></div><p id=screenText></p><div class=scroll id=slist></div><small>거래 중앙값 기준 · 전세 상승은 전세 건수만 적용합니다. 고점 돌파는 선택 연도 1월부터 종료월까지의 매매 최고가가 그 전년 말까지 수록된 최고가보다 높을 때 표시하며 최소 거래 수는 적용하지 않습니다. 단지를 누르면 최신 수록 기간의 그래프가 열립니다.</small></section></main>
 <main id=files hidden>
-<h2>⑪ Drive·자료 백업 (읽기 전용)</h2>
-<div id="roCard">🔒 <b>읽기 전용 모드 (READ_ONLY_DRIVE = true)</b> — V5.2_dev는 08_부동산데이터 폴더의 <b>기록_*.json</b>과 월별 <b>.mal7</b>을 <b>읽기만</b> 합니다. 일반 저장·업로드·삭제 요청은 차단됩니다. 단, ⑩의 [과거 데이터 드라이브 저장]과 개인 설정 동기화(개인설정_동기화.json)는 저장 시점에만 쓰기 권한을 요청합니다. 실거래 기록과 월별 파일은 삭제·덮어쓰기하지 않습니다. 읽어온 자료는 이 브라우저의 별도 저장소(<b>MentalAssetLabV10DevCache</b>)에만 복사됩니다.</div>
+<h2>⑫ Drive·자료 백업 (읽기 전용)</h2>
+<div id="roCard">🔒 <b>읽기 전용 모드 (READ_ONLY_DRIVE = true)</b> — V5.2_dev는 08_부동산데이터 폴더의 <b>기록_*.json</b>과 월별 <b>.mal7</b>을 <b>읽기만</b> 합니다. 일반 저장·업로드·삭제 요청은 차단됩니다. 단, ⑪의 [과거 데이터 드라이브 저장]과 개인 설정 동기화(개인설정_동기화.json)는 저장 시점에만 쓰기 권한을 요청합니다. 실거래 기록과 월별 파일은 삭제·덮어쓰기하지 않습니다. 읽어온 자료는 이 브라우저의 별도 저장소(<b>MentalAssetLabV10DevCache</b>)에만 복사됩니다.</div>
 <section id=cloud9 style="border-top:4px solid #006e67">
 <small style="color:#087463;font-weight:bold">MENTAL ASSET LAB　 /　 GOOGLE 로그인　 V5.2_dev · 읽기 전용</small>
 <h2 style="margin:6px 0">Google 로그인으로 드라이브 읽기 전용 연결</h2>
@@ -488,7 +488,7 @@ for(const x of data){if(!map.has(x.id))map.set(x.id,{name:x.id,area:x.area,m:[],
 groups=mergePyeong52(mergeDong46([...map.values()]));for(const g of groups){for(const ar of [g.m,g.r,g.s||[]])ar.sort((a,b)=>a.date.localeCompare(b.date));g.sale=latest(g.m);g.rent=latest(g.r);g.saleRep=rep52(g.m);g.rentRep=rep52(g.r);g.max=g.m.reduce((p,x)=>Math.max(p,x.v),0);g.diff=(g.max&&g.sale)?100*(g.sale.v/g.max-1):null}
 groups.sort((a,b)=>(b.sale?.v||0)-(a.sale?.v||0));groups.forEach((g,i)=>g.i=i);
 const uniq11=new Set(data.map(rowKey11)).size,out11=data.filter(isOutlier11).length,lastM11=new Date(Date.parse(to)-1).toISOString().slice(0,7);
-$('status').textContent=source+'　·　'+from.slice(0,7)+' ~ '+lastM11+'　·　'+data.length.toLocaleString()+'건(고유 거래 '+uniq11.toLocaleString()+'건 · 중복 의심 '+(data.length-uniq11).toLocaleString()+'건)　·　이상치 '+out11.toLocaleString()+'건은 중앙값·배율 계산에서 제외'+(provisional11(lastM11)?'　·　⚠ 최신월 '+lastM11+' 신고 진행 중(잠정)':'');
+$('status').textContent=source+' · '+from.slice(0,7)+' ~ '+lastM11+' · '+data.length.toLocaleString()+'건'+(provisional11(lastM11)?' · ⚠ 최신월 '+lastM11+' 신고 진행 중(잠정)':'');$('status').title='고유 거래 '+uniq11.toLocaleString()+'건 · 중복 의심 '+(data.length-uniq11).toLocaleString()+'건 · 이상치 '+out11.toLocaleString()+'건은 중앙값·배율 계산에서 제외';
 snapshot=region&&data.length?{data,region,from,to}:null;
 $('save').disabled=!snapshot;
 $('query').value='';
@@ -1705,7 +1705,7 @@ function v10FillAll(){
       const m=v10Meta(snapshot.region)||{};
       note.textContent=needLoad11
         ?'선택한 지역('+title6(selCode11)+')은 지금 불러온 자료('+title6(snapshot.region)+')와 다릅니다. 아래 [이 지역 데이터 불러오기]를 누르면 Drive 최신 기록에서 전국 자료를 불러온 뒤 이 지역을 엽니다.'
-        :'선택한 지역('+[s.prov,s.city,s.gu].filter(x=>x&&x!=='전체').join(' ')+')은 지금 불러온 자료('+title6(snapshot.region)+')와 다릅니다. ⑩ 전국 데이터 관리에서 그 지역 저장본을 열거나 시·도를 ‘'+(m.prov||'')+'’로 바꾸세요.';
+        :'선택한 지역('+[s.prov,s.city,s.gu].filter(x=>x&&x!=='전체').join(' ')+')은 지금 불러온 자료('+title6(snapshot.region)+')와 다릅니다. ⑪ 전국 데이터 관리에서 그 지역 저장본을 열거나 시·도를 ‘'+(m.prov||'')+'’로 바꾸세요.';
     }else if(snapshot){
       note.textContent='단계별 선택은 지금 불러온 실거래 자료('+title6(snapshot.region)+') 안에서 동작합니다. 상위 단계를 바꾸면 아래 목록이 자동 갱신되고, 메뉴를 옮겨도 선택이 유지됩니다.';
     }
@@ -1743,7 +1743,7 @@ function v10UpdateBadges(){
       const code=job.cs[job.i%job.cs.length];
       const mo=month6(job.end,-Math.floor(job.i/job.cs.length));
       bc.textContent='수집 중 지역('+org+'): '+title6(code)+' · '+mo+' · '+job.i+'/'+(job.cs.length*job.n);
-    }else bc.textContent='수집 중 지역: 진도 정보 없음 (⑪에서 Drive 최신 기록을 확인하면 표시)';
+    }else bc.textContent='수집 중 지역: 진도 정보 없음 (⑫에서 Drive 최신 기록을 확인하면 표시)';
   }
   if(bv)bv.textContent='현재 분석 조회 중인 지역: '+(snapshot?title6(snapshot.region)+' · '+String($('status').textContent||'').replace(/\s+/g,' ').trim():'없음');
 }
@@ -1972,7 +1972,7 @@ async function loadNation11(onReady,statusFn){
     }
     updateNationBanner11();
     if(hasNation11()){say('전국 데이터를 불러왔습니다.');if(onReady)await onReady();return true}
-    say('불러오기가 끝나지 않았습니다. ⑪ Drive·자료 백업 화면의 안내를 확인하고 다시 눌러 주세요.');
+    say('불러오기가 끝나지 않았습니다. ⑫ Drive·자료 백업 화면의 안내를 확인하고 다시 눌러 주세요.');
     return false;
   }
   globalThis.__pendingLoad11=async()=>{
@@ -1980,9 +1980,9 @@ async function loadNation11(onReady,statusFn){
     await drive8('pull',{auto:true});
     updateNationBanner11();
     if(hasNation11()){say('전국 데이터를 불러왔습니다.');if(onReady)await onReady()}
-    else say('불러오기가 끝나지 않았습니다. ⑪ 화면 위쪽 안내(⚠)에 실패 사유가 표시됩니다. 확인 후 [선택한 기록 검사 · 불러오기]를 다시 눌러 주세요.');
+    else say('불러오기가 끝나지 않았습니다. ⑫ 화면 위쪽 안내(⚠)에 실패 사유가 표시됩니다. 확인 후 [선택한 기록 검사 · 불러오기]를 다시 눌러 주세요.');
   };
-  say('전국 데이터를 불러오려면 Google 로그인이 필요합니다. ⑪ 화면으로 이동합니다. [Google 로그인]을 누르면 자동으로 이어서 불러옵니다.');
+  say('전국 데이터를 불러오려면 Google 로그인이 필요합니다. ⑫ 화면으로 이동합니다. [Google 로그인]을 누르면 자동으로 이어서 불러옵니다.');
   page('files');
   const lb=$('login9');if(lb){lb.scrollIntoView({block:'center'});lb.focus()}
   return false;
@@ -2087,7 +2087,7 @@ async function v10LeaderFind(){
   msg.textContent='실거래를 찾는 중… ('+(code?title6(code):'지역 확인 필요')+')';
   const units=await v10RegionUnits(code);
   const u=v10FindUnit(units,apt,area);
-  if(!u||!u.sale){V10.ldFetched=null;msg.textContent='저장된 자료에서 ‘'+apt+'’ '+(area?area+'㎡대 ':'')+'매매 실거래를 찾지 못했습니다. ⑩에서 그 지역을 조회·연 뒤 다시 시도하거나, 가격을 직접 입력해 저장하세요.';return null}
+  if(!u||!u.sale){V10.ldFetched=null;msg.textContent='저장된 자료에서 ‘'+apt+'’ '+(area?area+'㎡대 ':'')+'매매 실거래를 찾지 못했습니다. ⑪에서 그 지역을 조회·연 뒤 다시 시도하거나, 가격을 직접 입력해 저장하세요.';return null}
   const p=unitParts(u);
   $('ldApt').value=p.apt;$('ldArea').value=u.area;$('ldPrice').value=u.saleRep.v;$('ldDate').value=u.saleRep.date;
   V10.ldFetched={price:u.saleRep.v,date:u.saleRep.date,code,apt:p.apt,area:u.area};
@@ -2164,7 +2164,7 @@ function v10PeriodRange(){
 function v10RenderLocal(){
   if(typeof V10==='undefined'||!V10||!$('lcTable'))return;
   const msg=$('lcMsg'),tbl=$('lcTable');
-  if(typeof snapshot==='undefined'||!snapshot||!groups.length){tbl.innerHTML='<p>불러온 자료가 없습니다. ⑩ 전국 데이터 관리에서 지역을 여세요.</p>';return}
+  if(typeof snapshot==='undefined'||!snapshot||!groups.length){tbl.innerHTML='<p>불러온 자료가 없습니다. ⑪ 전국 데이터 관리에서 지역을 여세요.</p>';return}
   if($('lcRegion'))$('lcRegion').textContent=title6(snapshot.region)+' ('+String($('status').textContent||'').split('　·　')[0]+')';
   const baseAll=(v10RegionMatch()?groups:[]).filter(g=>v10Match(g,{ignoreArea:true}));
   const bands=[...new Set(groups.map(g=>Math.floor(g.area)))].sort((a,b)=>a-b);
@@ -5512,7 +5512,7 @@ function past20StateNorm(st){
   const WRITE_SCOPE20='https://www.googleapis.com/auth/drive';
   function requestWriteToken20(){
     return new Promise((resolve,reject)=>{
-      if(!g9.clientId)return reject(new Error('Google OAuth Client ID가 없습니다. ⑪ 화면에서 먼저 설정하세요.'));
+      if(!g9.clientId)return reject(new Error('Google OAuth Client ID가 없습니다. ⑫ 화면에서 먼저 설정하세요.'));
       if(!(window.google&&window.google.accounts&&window.google.accounts.oauth2))
         return reject(new Error('Google 로그인 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.'));
       const client=google.accounts.oauth2.initTokenClient({client_id:g9.clientId,scope:WRITE_SCOPE20,
@@ -5687,7 +5687,7 @@ function past20StateNorm(st){
       note.id='past20Note8';
       note.innerHTML='<small>데이터 구간 안내: 매매 해제 표시는 2020-02-21 이후 계약분만 있고, '
         +'전세 2011-01~2021-05는 확정일자 자료(2021-06 이후는 임대차 신고 자료 포함)라 구간 경계에서 성격이 다릅니다. '
-        +'과거 수집 자료 저장은 ⑩ 전국 데이터 관리의 [과거 데이터 드라이브 저장]에서 확인 후에만 진행됩니다.</small>';
+        +'과거 수집 자료 저장은 ⑪ 전국 데이터 관리의 [과거 데이터 드라이브 저장]에서 확인 후에만 진행됩니다.</small>';
       files.appendChild(note);
     }
     render20();
@@ -6622,7 +6622,7 @@ function sync24Newer(localMeta,drive){
   }
   function requestWriteToken24(){
     return new Promise((resolve,reject)=>{
-      if(!g9.clientId)return reject(new Error('Google OAuth Client ID가 없습니다. ⑪ 화면에서 먼저 설정하세요.'));
+      if(!g9.clientId)return reject(new Error('Google OAuth Client ID가 없습니다. ⑫ 화면에서 먼저 설정하세요.'));
       if(!(window.google&&window.google.accounts&&window.google.accounts.oauth2))
         return reject(new Error('Google 로그인 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하세요.'));
       const client=google.accounts.oauth2.initTokenClient({client_id:g9.clientId,
@@ -6686,7 +6686,7 @@ function sync24Newer(localMeta,drive){
   async function sync24Now(manual){
     if(syncing)return;
     if(!(typeof isApi9==='function'&&isApi9())){
-      statusLine('⚠ Google 로그인하면 자동으로 동기화됩니다. ⑪ 화면에서 [Google 로그인]을 누르세요.');
+      statusLine('⚠ Google 로그인하면 자동으로 동기화됩니다. ⑫ 화면에서 [Google 로그인]을 누르세요.');
       return;
     }
     syncing=true;
@@ -8731,7 +8731,7 @@ function wireVolTip32(svg){
    원인 후보(조용한 실패):
    - GIS 스크립트(accounts.google.com/gsi/client) 로드 실패/지연 시 기존
      핸들러는 6초 기다린 뒤 "한 번 더 눌러 주세요"만 표시하고 종료.
-     상태 문구가 ⑪ 화면 안에 있어 다른 화면에서는 무반응으로 보임.
+     상태 문구가 ⑫ 화면 안에 있어 다른 화면에서는 무반응으로 보임.
    - 팝업이 차단·닫힘으로 콜백이 안 오면 g9.pending이 영원히 남아
      버튼이 disabled 상태로 굳음(타임아웃 없음).
    - 토큰 클라이언트 초기화 실패 시 재초기화 경로 없음.
@@ -10385,7 +10385,7 @@ var mixYears43=0;
    ⑧ 입주물량 / ⑨ 미분양 별도 탭, 지도 시·군·구(구)까지 선택,
    메뉴 번호 0부터 순서대로: ⓪메인 ①단지시세 ②대장배율 ③지역내배율
    ④비교 ⑤수도권전세가율 ⑥전체단지 ⑦상승단지 ⑧입주물량 ⑨미분양
-   ⑩전국데이터 ⑪Drive */
+   ⑪전국데이터 ⑫Drive */
 (function(){
   var $id=function(i){return document.getElementById(i)};
   var esc44=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -10402,8 +10402,8 @@ var mixYears43=0;
       var labels={home44:'⓪ 메인',work:'① 단지 시세',leader:'② 전국 대장아파트 배율',
         local:'③ 지역 내 단지별 배율',compare:'④ 아파트 비교(최대 5개)',
         invest18:'⑤ 수도권 전세가율',all:'⑥ 전체 단지 살펴보기',screen:'⑦ 상승 단지 찾기',
-        supply44:'⑧ 입주물량',unsold44:'⑨ 미분양',national:'⑩ 전국 데이터 관리',
-        files:'⑪ Drive·자료 백업'};
+        supply44:'⑧ 입주물량',unsold44:'⑨ 미분양',national:'⑪ 전국 데이터 관리',
+        files:'⑫ Drive·자료 백업'};
       Object.keys(labels).forEach(function(p){
         var b=nav.querySelector('[data-page="'+p+'"]');
         if(!b){b=document.createElement('button');b.dataset.page=p}
@@ -13069,6 +13069,16 @@ window.__split51=true;
       +(has?'<button id="'+prefix+'KeyDel" type="button">삭제</button>':'')
       +'</div>';
   }
+  /* 지도에서는 인증키 입력란을 상시 노출하지 않는다.
+     입력·다시 입력·삭제는 ⑫ Drive·자료 백업의 지도 인증키 칸에서 하고,
+     지도에서는 미입력·오류일 때만 이 한 줄 안내를 보인다. */
+  function keyGuide52(){
+    return '<div style="display:flex;gap:8px;align-items:center;'
+      +'flex-wrap:wrap;margin-top:6px;font-size:12px;color:#496375">'
+      +'<span>브이월드 인증키가 필요합니다.</span>'
+      +'<button type="button" data-goto52="files">'
+      +'⑫에서 인증키 입력</button></div>';
+  }
   function bindKeyControls52(prefix,onChange){
     var save=document.getElementById(prefix+'KeySave');
     var del=document.getElementById(prefix+'KeyDel');
@@ -13196,23 +13206,19 @@ window.__split51=true;
     var key=map52Key(),st=map52State;
     if(!key){
       box.innerHTML='<div style="border:1px solid #dbe4ea;border-radius:10px;'
-        +'padding:10px 12px;font-size:13px;color:#496375">단지 위치 지도: '
-        +'브이월드 인증키를 한 번 입력하면 이 브라우저에만 저장되고 '
-        +'다음부터 자동으로 표시됩니다.'
-        +keyControls52('map52')+'</div>';
-      bindKeyControls52('map52',function(){map52()});
+        +'padding:10px 12px;font-size:13px;color:#496375">단지 위치 지도'
+        +keyGuide52()+'</div>';
       return;
     }
     if(st.loading){
       box.innerHTML='<div style="font-size:13px;color:#496375">'
-        +'위치 확인 중…</div>'+keyControls52('map52');
-      bindKeyControls52('map52',function(){map52()});
+        +'위치 확인 중…</div>';
       return;
     }
     if(st.lon==null){
       box.innerHTML='<div style="font-size:13px;color:#496375">지도 '
-        +(st.err||'위치 자료 없음')+'</div>'+keyControls52('map52');
-      bindKeyControls52('map52',function(){map52()});
+        +(st.err||'위치 자료 없음')+'</div>'
+        +(/인증키/.test(st.err||'')?keyGuide52():'');
       return;
     }
     if(!st.center)st.center=[st.lon,st.lat];
@@ -13245,8 +13251,14 @@ window.__split51=true;
       +'공식 주소 기준 위치 · 실제 동 위치와 차이 가능 · 배경지도 '
       +'브이월드(국토교통부) · 끌기·휠·핀치로 이동/확대</div>'
       +'<div id="map52TileMsg" style="font-size:12px;color:#c92a2a;'
-      +'margin-top:2px"></div>'+keyControls52('map52');
-    bindKeyControls52('map52',function(){map52()});
+      +'margin-top:2px"></div>';
+    var tmsg52=document.getElementById('map52TileMsg');
+    if(tmsg52&&window.MutationObserver)
+      new MutationObserver(function(){
+        if(/타일 로드 실패/.test(tmsg52.textContent)
+          &&!box.querySelector('[data-goto52]'))
+          box.insertAdjacentHTML('beforeend',keyGuide52());
+      }).observe(tmsg52,{childList:true,characterData:true,subtree:true});
     tileWatch52(box,'map52TileMsg','브이월드');
     var view=document.getElementById('map52View');
     if(view)attachMapControls52(view,st,map52Draw,{
@@ -13290,12 +13302,12 @@ window.__split51=true;
   }
   window.__map52={tileUrl:map52TileUrl,geocodeUrl:map52GeocodeUrl,tileWatch:tileWatch52,tileFailMsg:tileFailMsg52,
     parse:map52Parse,address:map52Address,render:map52,
-    hasKey:function(){return !!map52Key()},cleanKey:cleanKey52,saveKey:saveKey52,keyControls:keyControls52};
+    hasKey:function(){return !!map52Key()},cleanKey:cleanKey52,saveKey:function(v){return saveKey52(v)},keyControls:keyControls52};
 
 
   /* ===== 메인 지도 아파트 찾기 + 정비사업 탭 (2027-01-02 사용자 지시) =====
      메인(⓪) 맨 위에 지도 중심 아파트 찾기를 두고, 재개발·재건축은
-     별도 탭(⑫)으로 뺀다. 좌표는 브이월드 실시간 변환만 쓰고 저장하지
+     별도 탭(⑩)으로 뺀다. 좌표는 브이월드 실시간 변환만 쓰고 저장하지
      않는다(약관). 키는 소스에 없고 사용자가 입력해 브라우저에만 저장. */
   var ZONES52_B64='';
   var geoCache52=new Map();
@@ -13428,10 +13440,8 @@ window.__split51=true;
     if(!sec){
       sec=document.createElement('section');sec.id='mainMap52Sec';
       sec.innerHTML='<h2>지도로 아파트 찾기</h2>'
-        +'<p class=thin>맨 위 지역 선택에서 고른 지역의 단지를 지도에 '
-        +'대표가격(최근 6개월 중앙값)과 최근 실거래가로 표시합니다. '
-        +'핀을 누르면 단지 시세로 이동합니다. 위치는 공식 주소 기준이라 '
-        +'실제 동 위치와 차이날 수 있습니다.</p>'
+        +'<p class=thin>핀: 단지명·대표가격(최근 6개월 중앙값)·최근 '
+        +'실거래가 · 위치는 공식 주소 기준</p>'
         +'<div style="display:flex;gap:6px;align-items:center;margin:6px 0">'
         +'<button id="mainMap52Reload" type="button">지도 새로고침</button>'
         +'<button id="mainMap52In" type="button">＋</button>'
@@ -13475,8 +13485,8 @@ window.__split51=true;
     var key=map52Key();
     if(!key){
       el.innerHTML='<div style="padding:18px;font-size:14px;color:#496375">'
-        +'지도 표시에는 브이월드 인증키가 필요합니다. 위 입력란에 한 번 '
-        +'입력하면 이 브라우저에만 저장되고 다음부터 자동으로 표시됩니다.'
+        +'지도 표시에는 브이월드 인증키가 필요합니다. '
+        +'위 안내에서 ⑫로 이동해 한 번 입력해 주세요.'
         +'</div>';
       return;
     }
@@ -13939,7 +13949,7 @@ window.__split51=true;
     var nav=document.getElementById('nav');
     if(nav&&!nav.querySelector('[data-page="redev52"]')){
       var b=document.createElement('button');b.dataset.page='redev52';
-      b.textContent='⑫ 재개발·재건축(서울)';nav.appendChild(b);
+      b.textContent='⑩ 재개발·재건축(서울)';nav.appendChild(b);
     }
     var main=document.getElementById('redev52');
     if(!main){
@@ -13947,18 +13957,13 @@ window.__split51=true;
       var anchor=document.getElementById('national');
       if(anchor)anchor.parentNode.insertBefore(main,anchor);
       else document.body.appendChild(main);
-      main.innerHTML='<section><h2>⑫ 재개발·재건축 — 서울 정비사업 지도 '
+      main.innerHTML='<section><h2>⑩ 재개발·재건축 — 서울 정비사업 지도 '
         +'<span style="font-size:13px;color:#b45309;border:1px solid #f59e0b;'
         +'border-radius:8px;padding:2px 8px;vertical-align:middle">서울 전용</span></h2>'
-        +'<p class=thin><b>서울특별시 구역만 표시합니다.</b> '
-        +'인천·경기 등 다른 지역 정비사업 자료는 아직 없습니다. '
-        +'메인 지도 아파트 찾기는 전국 지역 선택을 따릅니다.</p>'
-        +'<p class=thin>경계·단계: 서울특별시 도시계획사업(서울플랜+) '
-        +'공간정보 2026-09 판 (서울 열린데이터광장 OA-22712, '
-        +'이용허락범위 제한 없음) · 추진현황 대조: 서울시 정비사업 '
-        +'추진현황 2026년 6월 기준 (OA-22856)<br>'
-        +'본 자료는 법적 효력이 없으며 실제 경계·단계와 차이가 있을 수 '
-        +'있습니다. 정확한 내용은 최신 고시를 확인하세요.</p>'
+        +'<p class=thin><b>서울특별시 구역만 표시</b> · 경계·단계: '
+        +'서울플랜+ 공간정보 2026-09 판(OA-22712) · 추진현황 '
+        +'2026년 6월 기준(OA-22856) · 법적 효력이 없으니 최신 고시를 '
+        +'확인하세요.</p>'
         +'<div id="redev52Filters" style="display:flex;gap:6px;'
         +'flex-wrap:wrap;align-items:center;margin:8px 0"></div>'
         +'<div id="redev52KeyBar"></div>'
@@ -15583,7 +15588,7 @@ window.__split51=true;
             +(v[last-11+j]==null?'-':Number(v[last-11+j]).toLocaleString('ko-KR'))})
           .join(' · ')+'</p>';
     }else{
-      head+='<p class=thin>맨 위 지역 선택에서 시·도를 고르면 그 지역 '
+      head+='<p class=thin>위 지역 선택에서 시·도를 고르면 그 지역 '
         +'미분양이 여기에 표시됩니다.</p>';
     }
     /* 시도 표 */
@@ -15618,9 +15623,8 @@ window.__split51=true;
         +'<th>미분양</th><th>전월 대비</th><th>전년 동월 대비</th>'
         +'<th>준공 후</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
     }
-    head+='<p class=thin>출처: '+esc(d.source)+' '+esc(d.asOf)
-      +' · 광주·전남은 원자료에서 전남광주로 합쳐 공표됩니다. '
-      +'입주물량은 ⑧ 탭에서 보실 수 있습니다.</p></section>';
+    head+='<p class=thin>광주·전남은 원자료에서 전남광주로 합쳐 '
+      +'공표됩니다.</p></section>';
     el.innerHTML=head;
   }
   window.__unsold52={render:renderUnsold52,ensure:unsoldEnsure52,
@@ -16235,6 +16239,308 @@ window.__split51=true;
     /* 옛 카드 타이머가 그린 뒤 우리 값으로 덮는다 */
     setTimeout(function(){refreshHome52(true)},2600);
     refreshHome52(false);
+  })();
+  /* ===== 가독성 정리 (2027-01-02 사용자 지시) =====
+     시범(demo/시범_지역선택범위.png, demo/시범_가독성정리.png)대로
+     필요한 화면에만 필요한 것만 둔다.
+     - 지역 선택 전체 박스: ① 단지 시세·⑥ 전체 단지·⑦ 상승 단지 찾기
+       (단지 필터·단지명 검색도 이 화면에만 — 필터가 박스 안에 있다)
+     - 작은 한 줄 지역 선택: ⓪ 메인(지도 위)·⑧ 입주물량·⑨ 미분양
+     - 지역 선택 없음: ②③④⑤⑪⑫⑩ (전국 표·자체 선택·고정 범위)
+     - 드라이브 동기화 박스 본체는 ⑫에만, 다른 화면은 실패 시 작은 알림
+     - 긴 설명문과 브이월드 인증키 입력은 ⑫에 모아두고,
+       지도에서는 미입력·오류일 때만 한 줄 안내를 보인다.
+     - 출처·기준일, 자료 없음·특수세대 표시는 한 줄로 유지한다. */
+  (function(){
+    var $i=function(id){return document.getElementById(id)};
+    var FULL52={work:1,all:1,screen:1};
+    var MINI52={home44:1,supply44:1,unsold44:1};
+    var LABEL52={home44:'⓪ 메인',work:'① 단지 시세',
+      leader:'② 전국 대장아파트 배율',local:'③ 지역 내 단지별 배율',
+      compare:'④ 아파트 비교',invest18:'⑤ 수도권 전세가율',
+      all:'⑥ 전체 단지 살펴보기',screen:'⑦ 상승 단지 찾기',
+      supply44:'⑧ 입주물량',unsold44:'⑨ 미분양',
+      national:'⑪ 전국 데이터 관리',files:'⑫ Drive·자료 백업',
+      redev52:'⑩ 재개발·재건축(서울)'};
+    var curPage52='home44';
+
+    /* --- 스타일: 작은 한 줄 지역 선택 --- */
+    var st=document.createElement('style');st.id='tidyStyle52';
+    st.textContent=
+      '#regionBar.mini52{padding:8px 12px;margin:8px 0;border-top-width:1px}'
+      +'#regionBar.mini52 .rb-head{margin-bottom:2px}'
+      +'#regionBar.mini52 .badge{display:none}'
+      +'#regionBar.mini52 [data-rb52="vUmd"],'
+      +'#regionBar.mini52 [data-rb52="vApt"],'
+      +'#regionBar.mini52 [data-rb52="vArea"],'
+      +'#regionBar.mini52 [data-rb52="search"],'
+      +'#regionBar.mini52 [data-rb52="group"],'
+      +'#regionBar.mini52 #vSearchBtn,#regionBar.mini52 #vReset,'
+      +'#regionBar.mini52 #vNote,#regionBar.mini52 #vSearchHits16,'
+      +'#regionBar.mini52 #filter52{display:none}'
+      +'#regionBar.mini52 .rb-row{align-items:center}'
+      +'#regionBar.mini52 label{display:inline-flex;align-items:center;'
+      +'gap:6px}'
+      +'#syncAlert52{display:flex;gap:8px;align-items:center;'
+      +'flex-wrap:wrap;border:1px solid #f0c9a8;background:#fff8f0;'
+      +'color:#9c4c11;padding:8px 12px;border-radius:10px;'
+      +'margin-bottom:10px;font-size:13px}'
+      +'#syncAlert52[hidden]{display:none}'
+      +'#guide52Sec p,#guide52Sec small{display:block;margin:6px 0;'
+      +'line-height:1.6}'
+      +'header{padding:12px 16px}'
+      +'header h1{font-size:19px}'
+      +'header small{font-size:11px}'
+      +'header .ver-dev{font-size:11px;opacity:.75}'
+      +'#status{font-size:12px;color:#cfe3ec;line-height:1.5}'
+      +'#roBanner{margin-top:2px}'
+      +'#roBadge{font-size:11px;color:#9fc6d8;background:none;'
+      +'border:none;padding:0}';
+    document.head.appendChild(st);
+
+    /* 지역 선택 칸 표시: 어떤 칸인지 라벨에 적어 둔다 */
+    var bar=$i('regionBar');
+    if(bar){
+      bar.setAttribute('aria-label','지역 선택');
+      var headB=bar.querySelector('.rb-head b');
+      if(headB)headB.textContent='지역 선택';
+      bar.querySelectorAll('label').forEach(function(l){
+        var sel=l.querySelector('select');
+        if(sel)l.dataset.rb52=sel.id;
+        else if(l.querySelector('#vSearch'))l.dataset.rb52='search';
+        else if(l.querySelector('#areaGroup14'))l.dataset.rb52='group';
+      });
+    }
+
+    /* --- ⑫에 모으기: 동기화 박스·지도 인증키·설명 모음 --- */
+    var files=$i('files');
+    var guideSec=null;
+    function filesAnchor52(){
+      return $i('cloud9')||(files?files.firstChild:null);
+    }
+    if(files){
+      var syncBox=$i('sync24Box');
+      if(syncBox)files.insertBefore(syncBox,filesAnchor52());
+
+      var keySec=document.createElement('section');
+      keySec.id='vworldKey52Sec';
+      keySec.style.cssText='border-top:4px solid #0f766e';
+      keySec.innerHTML='<h2>지도 인증키 (브이월드)</h2>'
+        +'<p class=thin>메인 지도·단지 위치 지도·정비사업 지도에 씁니다. '
+        +'한 번 입력하면 이 브라우저에만 저장되고 다음부터 자동으로 '
+        +'표시됩니다. 좌표는 실시간 변환해 표시만 하고 저장하지 '
+        +'않습니다. 구역 안 실거래 판정에는 인증키에 2D데이터 API가 '
+        +'포함돼 있어야 합니다.</p>'
+        +'<div id="files52KeyBar"></div>';
+      files.insertBefore(keySec,filesAnchor52());
+
+      guideSec=document.createElement('section');
+      guideSec.id='guide52Sec';
+      guideSec.innerHTML='<h2>설명 모음</h2>'
+        +'<p class=thin>각 화면의 긴 설명을 여기에 모았습니다. '
+        +'화면에서는 본문이 먼저 보입니다.</p>'
+        +'<div id="guide52Body"></div>';
+      files.appendChild(guideSec);
+    }
+    function renderFilesKey52(){
+      var kb=$i('files52KeyBar');if(!kb)return;
+      kb.innerHTML=keyControls52('files52');
+      bindKeyControls52('files52',function(){
+        renderFilesKey52();
+        try{mainMapLoad52(true)}catch(e){}
+        try{redevDraw52()}catch(e){}
+        try{map52()}catch(e){}
+      });
+    }
+    renderFilesKey52();
+    if(typeof saveKey52==='function'){
+      var origSaveKey52=saveKey52;
+      saveKey52=function(v){
+        var r=origSaveKey52(v);renderFilesKey52();return r};
+    }
+
+    /* 지도 키 바: 입력란 없이 미입력일 때만 한 줄 안내 */
+    renderKeyBar52=function(barId,prefix,onChange){
+      var b=$i(barId);if(!b)return;
+      b.innerHTML=map52Key()?'':keyGuide52();
+    };
+
+    /* --- 동기화 실패 작은 알림 (⑫ 밖에서만) --- */
+    var alertBox=document.createElement('div');
+    alertBox.id='syncAlert52';alertBox.hidden=true;
+    alertBox.setAttribute('role','alert');
+    var nav=$i('nav');
+    if(nav&&nav.parentNode)
+      nav.parentNode.insertBefore(alertBox,nav.nextSibling);
+    var dismissed52='';
+    function syncAlert52(){
+      var status=$i('sync24Status');
+      var txt=status?status.textContent:'';
+      var bad=/동기화 실패|쓰기 권한|충돌/.test(txt);
+      if(!bad||curPage52==='files'||txt===dismissed52){
+        alertBox.hidden=true;return;
+      }
+      alertBox.innerHTML='<span>⚠ 개인 설정 동기화 실패 — '
+        +'설정은 이 컴퓨터에 남아 있습니다.</span>'
+        +'<button type="button" data-goto52="files">⑫에서 확인</button>'
+        +'<button type="button" class="light" id="syncAlertClose52">'
+        +'닫기</button>';
+      alertBox.hidden=false;
+      var close=$i('syncAlertClose52');
+      if(close)close.onclick=function(){
+        dismissed52=txt;alertBox.hidden=true};
+    }
+    var syncStatus=$i('sync24Status');
+    if(syncStatus&&window.MutationObserver)
+      new MutationObserver(syncAlert52)
+        .observe(syncStatus,{childList:true,characterData:true,
+          subtree:true});
+
+    /* 안내 버튼: ⑫로 이동 */
+    document.addEventListener('click',function(e){
+      var t=e.target&&e.target.closest
+        ?e.target.closest('[data-goto52]'):null;
+      if(t&&typeof page==='function')page(t.dataset.goto52);
+    });
+
+    /* --- 긴 설명문 ⑫ 설명 모음으로 이동 ---
+       출처·기준일 한 줄과 상태 표시는 화면에 남긴다. */
+    var moved52=0;
+    (function(){
+      var lr=$i('lcRegion');
+      if(lr&&lr.parentNode&&lr.parentNode.tagName==='P'){
+        var cur=lr.textContent;
+        lr.parentNode.innerHTML='지금 불러온 지역 <b id="lcRegion"></b>'
+          +'의 대장아파트와 비교합니다. 자세한 설명은 ⑫ 설명 모음에 '
+          +'있습니다.';
+        $i('lcRegion').textContent=cur;
+      }
+    })();
+    function collectGuides52(){
+      var body=$i('guide52Body');if(!body)return;
+      ['work','leader','local','compare','invest18','all','screen',
+       'home44','supply44'].forEach(function(pid){
+        var main=$i(pid);if(!main)return;
+        main.querySelectorAll('p,small').forEach(function(el){
+          if(el.id||el.getAttribute('role'))return;
+          if(el.querySelector('[id]'))return;
+          if(el.closest('details'))return;
+          if(el.querySelector('input,button,select,textarea,a,table'))
+            return;
+          var txt=(el.textContent||'').replace(/\s+/g,' ').trim();
+          if(txt.length<100)return;
+          if(/^출처/.test(txt))return;
+          var gid='guide52-'+pid;
+          var grp=$i(gid);
+          if(!grp){
+            grp=document.createElement('div');grp.id=gid;
+            grp.innerHTML='<h3>'+(LABEL52[pid]||pid)+'</h3>';
+            body.appendChild(grp);
+          }
+          el.textContent=txt
+            .replace(/맨 위 공통 지역 설정/g,'지역 선택')
+            .replace(/맨 위 지역 선택/g,'지역 선택');
+          grp.appendChild(el);moved52++;
+        });
+      });
+    }
+
+    /* --- 화면별 지역 선택 배치 --- */
+    function placeBar52(pid){
+      if(!bar)return;
+      if(FULL52[pid]){
+        bar.hidden=false;bar.classList.remove('mini52');
+        var banner=$i('nationBanner');
+        if(banner&&banner.parentNode&&bar.nextSibling!==banner)
+          banner.parentNode.insertBefore(bar,banner);
+      }else if(MINI52[pid]){
+        bar.hidden=false;bar.classList.add('mini52');
+        if(pid==='home44'){
+          var sec=$i('mainMap52Sec');
+          if(sec&&bar.parentNode!==sec){
+            var h2=sec.querySelector('h2');
+            sec.insertBefore(bar,h2?h2.nextSibling:sec.firstChild);
+          }
+        }else if(pid==='supply44'){
+          var sup=$i('supply44');
+          var ssec=sup?sup.querySelector('section'):null;
+          if(ssec&&bar.parentNode!==ssec){
+            var sh2=ssec.querySelector('h2');
+            ssec.insertBefore(bar,sh2?sh2.nextSibling:ssec.firstChild);
+          }
+        }else{
+          var uns=$i('unsold44');
+          if(uns&&uns.parentNode&&bar.nextSibling!==uns)
+            uns.parentNode.insertBefore(bar,uns);
+        }
+      }else{
+        bar.hidden=true;bar.classList.remove('mini52');
+        var banner2=$i('nationBanner');
+        if(banner2&&banner2.parentNode&&bar.nextSibling!==banner2)
+          banner2.parentNode.insertBefore(bar,banner2);
+      }
+    }
+    function applyTidy52(pid){
+      curPage52=pid;
+      placeBar52(pid);
+      collectGuides52();
+      syncAlert52();
+      if(pid==='files')renderFilesKey52();
+      /* 입주물량 소개 문구: 작은 지역 선택 기준 */
+      var sup=$i('supply44');
+      if(sup)sup.querySelectorAll('p.thin').forEach(function(p){
+        if(p.textContent.indexOf('맨 위 지역 선택')>=0)
+          p.textContent=p.textContent
+            .replace('맨 위 지역 선택','위 지역 선택')
+            .replace('지도(⓪ 메인)나 지역 선택에서','위 지역 선택에서');
+      });
+    }
+    /* --- 헤더 정리: 제목·현재 지역·기간만, 나머지는 작게/⑫로 --- */
+    (function(){
+      var badge=$i('roBadge');
+      if(badge){
+        badge.title=badge.textContent;
+        badge.textContent='읽기 전용';
+      }
+      var cc=$i('cacheClear52');
+      if(cc&&files){
+        var sec=document.createElement('section');
+        sec.id='cache52Sec';
+        sec.innerHTML='<h2>화면 새로고침</h2>'
+          +'<p class=thin>옛 화면이 보이면 캐시를 비우고 최신 파일을 '
+          +'다시 받습니다.</p>';
+        cc.textContent='캐시 비우고 새로고침';
+        cc.removeAttribute('style');
+        sec.appendChild(cc);
+        if(guideSec)files.insertBefore(sec,guideSec);
+        else files.appendChild(sec);
+      }
+    })();
+
+    window.__tidy52={apply:applyTidy52,collect:collectGuides52,
+      moved:function(){return moved52},
+      mode:function(pid){return FULL52[pid]?'full'
+        :(MINI52[pid]?'mini':'none')}};
+
+    if(typeof page==='function'){
+      var origPageTidy52=page;
+      page=function(id){
+        var r=origPageTidy52(id);
+        try{applyTidy52(id)}catch(e){}
+        return r;
+      };
+      if(nav)nav.onclick=function(e){
+        if(e.target.dataset&&e.target.dataset.page)
+          page(e.target.dataset.page)};
+    }
+    /* 메뉴 순서: 데이터 관리·Drive 백업은 항상 맨 뒤,
+       재개발·재건축은 그 앞 (⑩ 재개발 → ⑪ 전국 데이터 → ⑫ Drive) */
+    if(nav)['redev52','national','files'].forEach(function(pid){
+      var b=nav.querySelector('[data-page="'+pid+'"]');
+      if(b)nav.appendChild(b);
+    });
+    var activeBtn=nav?nav.querySelector('[data-page].active'):null;
+    applyTidy52(activeBtn?activeBtn.dataset.page:'home44');
   })();
 })();
 </script>
