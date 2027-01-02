@@ -15,7 +15,7 @@
 <style>
 body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;background:#f4f6f8;color:#203547}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;margin-bottom:10px}section{padding:16px;border-radius:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}button,input,select{font-size:14px;padding:8px 11px}nav button,.light,.strip button,.switch button{background:white;color:#365365;border:1px solid #cfdae0}button:hover{box-shadow:0 0 0 2px #80c9ac}button.active,.strip button.active{background:#00835f;color:white;border-color:#00835f}h1{font-size:20px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{margin:6px 0 10px}small{font-size:12px}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}.strip{display:flex;gap:5px;overflow:auto;padding:4px 2px 10px}.strip button{white-space:nowrap}.filters input{width:100%}#unitList{overflow:auto;max-height:640px;margin-top:10px}#unitList button{display:block;text-align:left;line-height:1.6;width:100%;background:white;color:#19364a;border-radius:0;border-top:1px solid #e0e9ed;padding:11px 7px}#unitList button.active{background:#e3f6ef;border-left:4px solid #00835f}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:12px 0}.metric{background:#f2f6f9;border-radius:9px;padding:10px 12px}.metric strong{display:block;font-size:19px;letter-spacing:-.5px}.metric:first-child strong{color:#cb493d}.metric:nth-child(2) strong{color:#2166ac}.metric:nth-child(3) strong{color:#00795b}.thin{color:#637887;font-size:12px}.quote{margin-top:15px;padding:14px;border-radius:10px;background:#f1f8f5}.quote input{width:114px}.quote #qdate{width:155px}#focus{padding:9px 12px;border-left:4px solid #018760;background:#eef8f4;min-height:42px}#plot{min-width:0;width:100%}#plot svg{width:100%;height:auto;display:block}#plot circle{cursor:pointer}#plot circle:hover{stroke:#102c44;stroke-width:2}#ratio .grid{grid-template-columns:1fr 1fr}.side{padding:16px;background:#f2f6f9;border-radius:12px}.side input{width:100%;margin-bottom:8px}.side label{font-weight:bold}.switch{display:flex;gap:5px;flex-wrap:wrap}.lane{height:18px;background:#e1e9f0;border-radius:5px;position:relative;margin:14px 0}.lane div{background:#009372;height:100%;border-radius:5px}.lane i{position:absolute;width:3px;background:#d76a17;top:-5px;height:28px}#ratio{max-width:1080px;margin:auto}#result{font-variant-numeric:tabular-nums}#result strong{font-size:24px}#hint{color:#92571a}.compact{padding:12px;margin:12px 0}.tag{border-radius:6px;background:#dff7ed;color:#09674f;padding:4px 8px}#log{max-height:310px}#work input[type=checkbox]{accent-color:#00835f}.grid>*{min-width:0}[hidden]{display:none!important}@media(max-width:850px){.grid,#ratio .grid{grid-template-columns:1fr}#unitList{max-height:154px}section{padding:11px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style>
-<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 17:01 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
+<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 17:16 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
 <style>#panel select{width:auto}#national progress{width:100%;accent-color:#00835f;height:14px}#national .row{margin:10px 0}#allCity{background:#103449;font-weight:bold}#libraryList,#hits{max-height:315px;overflow:auto}#national th{position:sticky;top:0}#national td{padding:7px}#national h3{margin-top:16px}#national input[type=search]{width:min(440px,100%)}#liveBar{color:#006754;font-weight:600}#national .scroll{overflow:auto}#national select{max-width:100%}#mixPlot svg{min-width:620px}#national button{white-space:nowrap}</style>
 <nav id=nav><button data-page=home44 class=active>⓪ 메인</button><button data-page=work>① 단지 시세</button><button data-page=leader>② 전국 대장아파트 배율</button><button data-page=local>③ 지역 내 단지별 배율</button><button data-page=compare>④ 아파트 비교(최대 5개)</button><button data-page=invest18>⑤ 수도권 전세가율</button><button data-page=all>⑥ 전체 단지 살펴보기</button><button data-page=screen>⑦ 상승 단지 찾기</button><button data-page=supply44>⑧ 입주물량</button><button data-page=unsold44>⑨ 미분양</button><button data-page=national>⑩ 전국 데이터 관리</button><button data-page=files>⑪ Drive·자료 백업</button></nav>
 <section id="regionBar" aria-label="지역 선택 (모든 메뉴 공통)">
@@ -15889,6 +15889,353 @@ window.__split51=true;
     if(typeof groups!=='undefined'&&groups.length
       &&typeof unitList==='function')unitList();
   }catch(e){}
+
+  /* ===== 메인 정리 + 카드 업데이트 (2027-01-02 사용자 지시) =====
+     시범(demo/시범_메인정리.png)대로 지역 고르기 행정구역 지도·
+     시군구 버튼을 빼고, 오늘 먼저 볼 것 카드 5개를 크게 둔 뒤
+     그 아래에 지도 아파트 찾기를 둔다.
+     카드 갱신 점검 결과와 수정:
+     - 우리 동네 대장: 현재 지역에 등록 대장이 없으면 목록 첫 항목
+       (세종 나릿재마을3단지)으로 떨어지던 폴백이 원인. 현재 선택
+       지역 코드로만 맞추고 없으면 없다고 표시한다. 현재 지역 자료가
+       열려 있으면 가격도 대표가격(최근 6개월 중앙값)으로 다시 계산한다.
+     - 수도권 신호·관심 단지 새 거래: 열 때 한 번만 계산해 전국 자료가
+       늦게 준비되면 옛 값·자료 없음으로 굳었다. 설정·자료 변화를
+       감지해 다시 계산하고, 메인에 들어올 때도 다시 계산한다.
+     - 최근 본 단지: 타 지역 이동(show6) 경로에서만 기록돼 단지 시세에서
+       직접 연 단지가 쌓이지 않았다. selectUnit에서도 기록한다
+       (시작·지역 불러오기 자동 선택은 제외). */
+  (function(){
+    var $i=function(id){return document.getElementById(id)};
+    function lsGet52(k,f){try{var v=JSON.parse(
+      localStorage.getItem('MAL10DEV-'+k));return v==null?f:v}catch(e){return f}}
+    function lsPut52(k,v){try{localStorage.setItem(
+      'MAL10DEV-'+k,JSON.stringify(v))}catch(e){}}
+    function lsRaw52(k){try{return localStorage.getItem(
+      'MAL10DEV-'+k)||''}catch(e){return ''}}
+    var escH52=function(s){return String(s==null?'':s)
+      .replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;',
+        '>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var wonH52=function(v){return (typeof won==='function')?won(v)
+      :Math.round(v).toLocaleString()+'만 원'};
+
+    /* --- 메인 정리: 행정구역 지도 카드 제거, 카드 위·지도 아래 --- */
+    function tidyHome52(){
+      var home=$i('home44'),sec=$i('home43'),mapSec=$i('mainMap52Sec');
+      if(!home||!sec)return;
+      var tile=$i('tileMap43');
+      if(tile){
+        var card=(tile.closest&&tile.closest('.card43'))||tile.parentNode;
+        if(card&&card.parentNode)card.parentNode.removeChild(card);
+      }
+      if(mapSec&&sec.nextSibling!==mapSec)home.insertBefore(sec,mapSec);
+      var grids=sec.querySelectorAll(':scope > div');
+      if(grids[0]){grids[0].style.gridTemplateColumns=
+        'repeat(auto-fit,minmax(300px,1fr))';grids[0].style.gap='12px'}
+      if(grids[1]){grids[1].style.gridTemplateColumns=
+        'repeat(auto-fit,minmax(320px,1fr))';grids[1].style.gap='12px';
+        grids[1].style.marginTop='12px'}
+      if(!$i('homeCardStyle52')){
+        var st=document.createElement('style');st.id='homeCardStyle52';
+        st.textContent='#home43 .card43{padding:16px 18px;border-radius:14px}'
+          +'#home43 .card43 .big52{font-size:26px;font-weight:800;'
+          +'margin:6px 0 2px;color:#0b3b4f}'
+          +'#home43 .card43 .sub52{color:#5b6d7c;font-size:13px;'
+          +'line-height:1.5}'
+          +'#cardLeader43{border-left:6px solid #0f766e}'
+          +'#cardCapital43{border-left:6px solid #c92a2a}'
+          +'#cardNew43{border-left:6px solid #2b8a3e}';
+        sec.appendChild(st);
+      }
+    }
+
+    /* --- 카드 1: 우리 동네 대장 (현재 선택 지역 기준) --- */
+    function leaderCard52(){
+      var el=$i('cardLeader43');if(!el)return;
+      var leaders=lsGet52('privateLeaders',null);
+      var items=(leaders&&leaders.items)||[];
+      var code='';
+      try{code=desiredCode52()||''}catch(e){}
+      if(!code&&typeof snapshot!=='undefined'&&snapshot)
+        code=String(snapshot.region);
+      var regionName='';
+      try{regionName=(code&&typeof title6==='function')
+        ?title6(code):''}catch(e){}
+      var hit=null;
+      if(code)hit=items.filter(function(x){
+        return x&&String(x.code||'')===String(code)})[0]||null;
+      if(!hit&&regionName&&typeof compact==='function')
+        hit=items.filter(function(x){
+          return x&&compact(x.region)===compact(regionName)})[0]||null;
+      if(!hit){
+        el.innerHTML='<b>우리 동네 대장</b>'
+          +'<p class="sub52" style="margin:6px 0">'
+          +(regionName?escH52(regionName)+'에는 ':'')
+          +'아직 등록된 대장이 없습니다. ② 전국 대장아파트 배율에서 '
+          +'이 지역 대장을 등록하면 여기에 보입니다.</p>';
+        return;
+      }
+      /* 현재 지역 자료가 열려 있으면 대표가격으로 다시 계산 */
+      var price=hit.price,date=hit.date,basis='등록 가격';
+      try{
+        if(typeof snapshot!=='undefined'&&snapshot
+          &&String(snapshot.region)===String(code)
+          &&typeof groups!=='undefined'&&groups.length
+          &&typeof rep52==='function'&&typeof compact==='function'){
+          var cand=groups.filter(function(g){
+            var p=(typeof unitParts==='function')?unitParts(g):null;
+            return p&&compact(p.apt)===compact(hit.apt);
+          });
+          if(cand.length){
+            cand.sort(function(a,b){
+              return Math.abs(a.area-hit.area)-Math.abs(b.area-hit.area)});
+            var rep=rep52(cand[0].m);
+            if(rep&&rep.v){price=rep.v;date=rep.date;
+              basis='대표가격(최근 '+rep.months+'개월 중앙값 · '
+                +rep.n+'건)'}
+          }
+        }
+      }catch(e){}
+      var base=leaders.seoul&&leaders.seoul.price;
+      var py=(typeof pyeong12==='function'&&hit.area)
+        ?pyeong12(hit.area):0;
+      el.innerHTML='<b>우리 동네 대장</b><div class="big52">'
+        +escH52(hit.apt||'')+(py?' '+py+'평형':'')+' '
+        +(price?wonH52(price):'')+'</div>'
+        +'<div class="sub52">'+escH52(hit.region||regionName)
+        +(date?' · '+escH52(date)+' 기준':'')+' · '+basis
+        +(base&&price?'<br>서울 기준 대비 '
+          +(price/base*100).toFixed(1)+'%':'')
+        +'</div>';
+    }
+
+    /* --- 카드 2: 수도권 신호 --- */
+    var capitalBusy52=false;
+    async function capitalCard52(){
+      var el=$i('cardCapital43');if(!el||capitalBusy52)return;
+      var inv=lsGet52('invest18',null);
+      var reps=((inv&&inv.reps)||[]).filter(function(r){
+        return r.grade==='서울 강남·서초·송파 대장급'});
+      if(!reps.length){
+        el.innerHTML='<b>수도권 신호</b>'
+          +'<p class="sub52" style="margin:6px 0">⑤ 수도권 전세가율에서 '
+          +'강남·서초·송파 대장급 대표 단지를 등록하면 전세가율 신호가 '
+          +'여기에 보입니다.</p>';
+        return;
+      }
+      capitalBusy52=true;
+      try{
+        var r=reps[0],rows=[];
+        for(var k=0;k<(r.ids||[]).length;k++)
+          rows=rows.concat(await rows6(r.c,r.ids[k]));
+        if(!rows.length)throw 0;
+        var med=function(a){a=a.slice().sort(function(x,y){return x-y});
+          return a.length?(a.length%2?a[(a.length-1)/2]
+            :(a[a.length/2-1]+a[a.length/2])/2):null};
+        var maxD=rows.reduce(function(p,x){
+          return x.date>p?x.date:p},'');
+        var cut=new Date(Date.parse(maxD)-183*86400000)
+          .toISOString().slice(0,10);
+        var sale=med(rows.filter(function(x){
+          return x.type==='m'&&x.date>=cut}).map(function(x){return x.v}));
+        var rentNew=rows.filter(function(x){
+          return x.type==='r'&&x.date>=cut&&x.ct==='신규'});
+        var rent=med((rentNew.length>=3?rentNew
+          :rows.filter(function(x){return x.type==='r'&&x.date>=cut}))
+          .map(function(x){return x.v}));
+        if(!sale||!rent)throw 0;
+        var rate=rent/sale*100;
+        var sig=rate<=40?'상승 끝자락·하락 대비 신호 (40% 이하)'
+          :(rate>=60&&rate<=65?'투자시기 관심 신호 (60~65%)'
+            :'신호 구간 아님');
+        var apt=r.apt||'';
+        if(!apt){try{apt=parseId12((r.ids||[])[0]||'').apt}catch(e){}}
+        el.innerHTML='<b>수도권 신호</b><div class="big52">'
+          +escH52(apt)+' 전세가율 '+rate.toFixed(1)+'%</div>'
+          +'<div class="sub52">'+sig+'<br>최근 6개월 중앙값'
+          +(rentNew.length>=3?' · 신규 전세 기준'
+            :' · 신규 부족으로 전체 기준')
+          +' · 최근 거래 '+escH52(maxD)+' 기준</div>';
+      }catch(e){
+        el.innerHTML='<b>수도권 신호</b>'
+          +'<p class="sub52" style="margin:6px 0">대표 단지는 등록됐지만 '
+          +'아직 계산할 거래 자료가 없습니다. 전국 자료를 불러오면 '
+          +'자동으로 다시 계산합니다.</p>';
+      }finally{capitalBusy52=false}
+    }
+
+    /* --- 카드 3: 관심 단지 새 거래 --- */
+    var newBusy52=false;
+    async function newCard52(markSeen){
+      var el=$i('cardNew43');if(!el||newBusy52)return;
+      var fav=lsGet52('favorites43',[]);
+      if(!Array.isArray(fav))fav=[];
+      if(!fav.length){
+        el.innerHTML='<b>관심 단지 새 거래</b>'
+          +'<p class="sub52" style="margin:6px 0">즐겨찾기를 등록하면, '
+          +'프로그램을 열 때 새 거래가 있는지 확인해 여기에 '
+          +'보여줍니다.</p>';
+        return;
+      }
+      newBusy52=true;
+      try{
+        var seen=lsGet52('favSeen52',{}),news=[],checked=0;
+        for(var i=0;i<fav.length;i++){
+          var x=fav[i];
+          try{
+            var rows=await rows6(x.c,x.id);
+            if(!rows.length)continue;
+            checked++;
+            var last=rows.reduce(function(p,r){
+              return r.date>p.date?r:p},rows[0]);
+            var key=x.c+'|'+x.id;
+            var isNew=!!(seen[key]&&last.date>seen[key]);
+            if(isNew)news.push({x:x,last:last});
+            /* 메인에서 본 뒤에만 본 것으로 기록해, 다른 화면에서
+               계산됐다고 새 거래가 사라지지 않게 한다 */
+            if(markSeen||!isNew)seen[key]=last.date;
+          }catch(e){}
+        }
+        lsPut52('favSeen52',seen);
+        el.innerHTML='<b>관심 단지 새 거래</b>'
+          +(news.length
+            ?'<div class="big52">새 거래 '+news.length+'건</div>'
+              +news.map(function(n){
+                var apt=n.x.id;
+                try{apt=parseId12(n.x.id).apt}catch(e){}
+                return '<div class="sub52">'+escH52(apt)+' · '
+                  +escH52(n.last.date)+' '
+                  +(n.last.type==='r'?'전세':'매매')+' '
+                  +wonH52(n.last.v)+'</div>'}).join('')
+            :'<div class="big52">새 거래 0건</div>'
+              +'<div class="sub52">즐겨찾기 '+fav.length+'곳 중 '
+              +checked+'곳 확인했습니다.</div>');
+      }finally{newBusy52=false}
+    }
+
+    /* --- 카드 4·5: 즐겨찾기·최근 본 단지 --- */
+    function listHtml52(arr,kind){
+      if(!arr.length)return '<p class="sub52" style="margin:6px 0">'
+        +(kind==='fav'
+          ?'아직 없습니다. 단지 시세에서 ★ 즐겨찾기를 눌러 보세요.'
+          :'아직 없습니다. 단지를 열면 여기에 최근 순으로 쌓입니다.')
+        +'</p>';
+      return arr.slice(0,10).map(function(x,i){
+        var apt=x.id;try{apt=parseId12(x.id).apt}catch(e){}
+        var region='';
+        try{region=(typeof title6==='function')?title6(x.c):''}catch(e){}
+        return '<div class="fav43">'
+          +'<button type="button" class="light" data-open43="'
+          +kind+':'+i+'" style="text-align:left">'
+          +escH52((region?region+' ':'')+apt)+'</button>'
+          +'<button type="button" class="light" data-del43="'
+          +kind+':'+i+'">삭제</button></div>';
+      }).join('');
+    }
+    function listsCard52(){
+      var fav=lsGet52('favorites43',[]),rec=lsGet52('recent43',[]);
+      var f=$i('favList43'),r=$i('recentList43');
+      if(f)f.innerHTML=listHtml52(Array.isArray(fav)?fav:[],'fav');
+      if(r)r.innerHTML=listHtml52(Array.isArray(rec)?rec:[],'recent');
+    }
+    function recordRecent52(c,id){
+      if(!c||!id)return;
+      var arr=null;
+      try{arr=(typeof window.__recent43==='function')
+        ?window.__recent43():null}catch(e){}
+      if(!Array.isArray(arr))arr=lsGet52('recent43',[]);
+      for(var i=arr.length-1;i>=0;i--)
+        if(String(arr[i].c)===String(c)&&arr[i].id===id)arr.splice(i,1);
+      arr.unshift({c:String(c),id:id,at:new Date().toISOString()});
+      if(arr.length>20)arr.length=20;
+      lsPut52('recent43',arr);
+      listsCard52();
+    }
+    function favLabel52(){
+      var fb=$i('favBtn43');if(!fb)return;
+      try{
+        if(typeof unit==='undefined'||!unit
+          ||typeof snapshot==='undefined'||!snapshot)return;
+        var fav=lsGet52('favorites43',[]);
+        var on=Array.isArray(fav)&&fav.some(function(x){
+          return String(x.c)===String(snapshot.region)
+            &&x.id===unit.name});
+        fb.textContent=on?'★ 즐겨찾기 해제':'★ 즐겨찾기';
+      }catch(e){}
+    }
+    var gestureAt52=0;
+    ['pointerdown','keydown'].forEach(function(ev){
+      document.addEventListener(ev,function(){
+        gestureAt52=Date.now()},true);
+    });
+    if(typeof selectUnit==='function'){
+      var origSelectHome52=selectUnit;
+      selectUnit=function(g){
+        var r=origSelectHome52(g);
+        try{
+          favLabel52();
+          /* 사용자가 직접 연 단지만 기록한다. 시작·지역 불러오기 때
+             자동으로 선택되는 단지는 최근 본 단지에 넣지 않는다. */
+          if(g&&g.name&&typeof snapshot!=='undefined'&&snapshot
+            &&Date.now()-gestureAt52<2500)
+            recordRecent52(snapshot.region,g.name);
+        }catch(e){}
+        return r;
+      };
+    }
+
+    /* --- 갱신 연결: 설정·자료 변화 감지 + 메인 진입 + 지역 변경 --- */
+    var homeSig52='';
+    function homeSignature52(){
+      var code='';try{code=desiredCode52()||''}catch(e){}
+      var metasN=0;
+      try{metasN=(typeof metas!=='undefined'&&metas)
+        ?Object.keys(metas).length:0}catch(e){}
+      var snap='';
+      try{snap=(typeof snapshot!=='undefined'&&snapshot)
+        ?String(snapshot.region):''}catch(e){}
+      return [code,snap,metasN,lsRaw52('privateLeaders'),
+        lsRaw52('invest18'),lsRaw52('favorites43'),
+        lsRaw52('recent43')].join('|');
+    }
+    function refreshHome52(markSeen){
+      tidyHome52();leaderCard52();listsCard52();favLabel52();
+      capitalCard52();newCard52(!!markSeen);
+      homeSig52=homeSignature52();
+    }
+    window.__home52={refresh:refreshHome52,leader:leaderCard52,
+      capital:capitalCard52,newTrades:newCard52,lists:listsCard52,
+      recordRecent:recordRecent52,tidy:tidyHome52};
+    setInterval(function(){
+      if(homeSignature52()!==homeSig52)refreshHome52(false);
+    },2000);
+    ['vProv','vCity','vGu'].forEach(function(id){
+      var el=$i(id);
+      if(el)el.addEventListener('change',function(){
+        /* 옛 카드 갱신(300ms) 뒤에 우리 값으로 덮는다 */
+        setTimeout(function(){refreshHome52(false)},700);
+      });
+    });
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden)refreshHome52(false);
+    });
+    if(typeof page==='function'){
+      var origPageHome52=page;
+      page=function(id){
+        var r=origPageHome52(id);
+        if(id==='home44')
+          setTimeout(function(){refreshHome52(true)},80);
+        return r;
+      };
+      var navH52=$i('nav');
+      if(navH52)navH52.onclick=function(e){
+        if(e.target.dataset&&e.target.dataset.page)
+          page(e.target.dataset.page)};
+    }
+    /* 옛 카드 타이머가 그린 뒤 우리 값으로 덮는다 */
+    setTimeout(function(){refreshHome52(true)},2600);
+    refreshHome52(false);
+  })();
 })();
 </script>
 
