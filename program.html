@@ -15,7 +15,7 @@
 <style>
 body{max-width:1440px;padding:14px 2%;font:14px/1.55 "Malgun Gothic",sans-serif;background:#f4f6f8;color:#203547}header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;margin-bottom:10px}section{padding:16px;border-radius:12px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}button,input,select{font-size:14px;padding:8px 11px}nav button,.light,.strip button,.switch button{background:white;color:#365365;border:1px solid #cfdae0}button:hover{box-shadow:0 0 0 2px #80c9ac}button.active,.strip button.active{background:#00835f;color:white;border-color:#00835f}h1{font-size:20px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{margin:6px 0 10px}small{font-size:12px}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}.strip{display:flex;gap:5px;overflow:auto;padding:4px 2px 10px}.strip button{white-space:nowrap}.filters input{width:100%}#unitList{overflow:auto;max-height:640px;margin-top:10px}#unitList button{display:block;text-align:left;line-height:1.6;width:100%;background:white;color:#19364a;border-radius:0;border-top:1px solid #e0e9ed;padding:11px 7px}#unitList button.active{background:#e3f6ef;border-left:4px solid #00835f}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:12px 0}.metric{background:#f2f6f9;border-radius:9px;padding:10px 12px}.metric strong{display:block;font-size:19px;letter-spacing:-.5px}.metric:first-child strong{color:#cb493d}.metric:nth-child(2) strong{color:#2166ac}.metric:nth-child(3) strong{color:#00795b}.thin{color:#637887;font-size:12px}.quote{margin-top:15px;padding:14px;border-radius:10px;background:#f1f8f5}.quote input{width:114px}.quote #qdate{width:155px}#focus{padding:9px 12px;border-left:4px solid #018760;background:#eef8f4;min-height:42px}#plot{min-width:0;width:100%}#plot svg{width:100%;height:auto;display:block}#plot circle{cursor:pointer}#plot circle:hover{stroke:#102c44;stroke-width:2}#ratio .grid{grid-template-columns:1fr 1fr}.side{padding:16px;background:#f2f6f9;border-radius:12px}.side input{width:100%;margin-bottom:8px}.side label{font-weight:bold}.switch{display:flex;gap:5px;flex-wrap:wrap}.lane{height:18px;background:#e1e9f0;border-radius:5px;position:relative;margin:14px 0}.lane div{background:#009372;height:100%;border-radius:5px}.lane i{position:absolute;width:3px;background:#d76a17;top:-5px;height:28px}#ratio{max-width:1080px;margin:auto}#result{font-variant-numeric:tabular-nums}#result strong{font-size:24px}#hint{color:#92571a}.compact{padding:12px;margin:12px 0}.tag{border-radius:6px;background:#dff7ed;color:#09674f;padding:4px 8px}#log{max-height:310px}#work input[type=checkbox]{accent-color:#00835f}.grid>*{min-width:0}[hidden]{display:none!important}@media(max-width:850px){.grid,#ratio .grid{grid-template-columns:1fr}#unitList{max-height:154px}section{padding:11px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style>
-<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 16:27 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
+<body><header><div><small>MENTAL ASSET LAB　 /　 V5.2_dev</small><div id="buildVer52" style="font-size:13px;color:#81e5d5;margin-top:2px">빌드 2027-01-02 16:39 (KST) <button type="button" id="cacheClear52" style="font-size:12px;padding:2px 8px;margin-left:6px;cursor:pointer">캐시 비우고 새로고침</button></div><h1>멘탈자산가　아파트 실거래 분석 <span class="ver-dev">V5.2_dev</span></h1><div id="roBanner"><span class="ro-badge" id="roBadge">🔒 읽기 전용 · V0.9 수집 중 충돌 방지</span></div></div><div id=status></div></header>
 <style>#panel select{width:auto}#national progress{width:100%;accent-color:#00835f;height:14px}#national .row{margin:10px 0}#allCity{background:#103449;font-weight:bold}#libraryList,#hits{max-height:315px;overflow:auto}#national th{position:sticky;top:0}#national td{padding:7px}#national h3{margin-top:16px}#national input[type=search]{width:min(440px,100%)}#liveBar{color:#006754;font-weight:600}#national .scroll{overflow:auto}#national select{max-width:100%}#mixPlot svg{min-width:620px}#national button{white-space:nowrap}</style>
 <nav id=nav><button data-page=home44 class=active>⓪ 메인</button><button data-page=work>① 단지 시세</button><button data-page=leader>② 전국 대장아파트 배율</button><button data-page=local>③ 지역 내 단지별 배율</button><button data-page=compare>④ 아파트 비교(최대 5개)</button><button data-page=invest18>⑤ 수도권 전세가율</button><button data-page=all>⑥ 전체 단지 살펴보기</button><button data-page=screen>⑦ 상승 단지 찾기</button><button data-page=supply44>⑧ 입주물량</button><button data-page=unsold44>⑨ 미분양</button><button data-page=national>⑩ 전국 데이터 관리</button><button data-page=files>⑪ Drive·자료 백업</button></nav>
 <section id="regionBar" aria-label="지역 선택 (모든 메뉴 공통)">
@@ -15447,6 +15447,204 @@ window.__split51=true;
   window.__unsold52={render:renderUnsold52,ensure:unsoldEnsure52,
     data:function(){return unsold52},
     setData:function(x){unsold52=x}};
+
+  /* ===== 시작 지역: 마지막으로 본 지역 복원 (2027-01-02) =====
+     원인: 내장 세종 저장본이 시작 snapshot이고, 저장된 지역이
+     전국 자료(metas)에 아직 없거나 시도·시 전체 선택이면
+     v10RestoreRegion이 선택을 세종으로 덮어써 저장까지 했다.
+     그래서 로그인해 전국 자료를 불러와도 세종에서 시작했다.
+     수정: 마지막 지역(sel+snapshot 코드)을 따로 저장하고,
+     시작할 때 그 지역을 선택기에 먼저 표시한 뒤 전국 자료가
+     준비되는 대로 그 지역을 연다. 저장된 지역이 없으면
+     서울특별시 영등포구로 시작한다. */
+  var lastCode52='',pendingStart52=false,openingStart52=false;
+  function scopeMatch52(sel,code){
+    if(!sel||!code||typeof v10Meta!=='function')return false;
+    var m=v10Meta(String(code));if(!m)return false;
+    if(sel.prov&&sel.prov!=='전체'&&m.prov!==sel.prov)return false;
+    if(sel.city&&sel.city!=='전체'&&m.city!==sel.city)return false;
+    if(sel.gu&&sel.gu!=='전체'&&m.gu!==sel.gu)return false;
+    return true;
+  }
+  function desiredCode52(){
+    try{
+      if(typeof V10==='undefined'||!V10||!V10.sel)return '';
+      var sel=V10.sel;
+      if(!sel.prov||sel.prov==='전체')return '';
+      var code=(typeof v10SelCodeOf==='function')?v10SelCodeOf(sel):'';
+      if(code)return code;
+      /* 시도 전체·시 전체 선택: 마지막으로 연 시군구를 열고
+         선택 범위는 그대로 유지한다 */
+      if(lastCode52&&scopeMatch52(sel,lastCode52))return lastCode52;
+      var codes=Object.keys((typeof provinces!=='undefined'
+        &&provinces[sel.prov])||{})
+        .filter(function(c){return scopeMatch52(sel,c)});
+      if(codes.indexOf('11560')>=0)return '11560';
+      return codes[0]||'';
+    }catch(e){return ''}
+  }
+  function saveLast52(){
+    try{
+      if(typeof V10==='undefined'||!V10||!V10.sel)return;
+      var sel=V10.sel;
+      var code='';
+      if(typeof snapshot!=='undefined'&&snapshot
+        &&scopeMatch52(sel,snapshot.region))code=String(snapshot.region);
+      else code=desiredCode52();
+      if(code)lastCode52=code;
+      if(typeof put==='function')
+        put('lastRegion52',{sel:Object.assign({},sel),code:lastCode52});
+    }catch(e){}
+  }
+  function restoreStart52(){
+    try{
+      var code=desiredCode52();
+      if(!code){pendingStart52=false;return false}
+      if(typeof snapshot!=='undefined'&&snapshot
+        &&String(snapshot.region)===code){
+        pendingStart52=false;saveLast52();return true;
+      }
+      if(openingStart52)return false;
+      if(typeof metas==='undefined'||!metas||!metas[code]
+        ||typeof show6!=='function'){
+        /* 전국 자료가 아직 없음: 선택은 그대로 두고
+           자료가 준비되면 다시 시도한다(세종으로 덮지 않음) */
+        pendingStart52=true;
+        try{if(typeof v10FillAll==='function')v10FillAll()}catch(e){}
+        try{if(typeof v10UpdateBadges==='function')v10UpdateBadges()}catch(e){}
+        return false;
+      }
+      pendingStart52=false;openingStart52=true;
+      var keep=Object.assign({},V10.sel),back=V10.page;
+      V10._loadingCode=code;
+      Promise.resolve(show6(code)).then(function(){
+        openingStart52=false;V10._loadingCode='';
+        /* 시도·시 전체 범위는 연 시군구로 좁히지 않는다 */
+        V10.sel=Object.assign({},keep);
+        try{v10FillAll()}catch(e){}
+        try{v10UpdateBadges()}catch(e){}
+        if(back&&V10.page!==back&&typeof page==='function')page(back);
+        try{v10RefreshViews()}catch(e){}
+        saveLast52();
+      },function(){openingStart52=false;V10._loadingCode=''});
+      return true;
+    }catch(e){return false}
+  }
+  window.__startRegion52={desired:desiredCode52,restore:restoreStart52,
+    save:saveLast52,pending:function(){return pendingStart52}};
+  try{
+    /* 선택 저장·자료 열기 때마다 마지막 지역 기록 */
+    if(typeof v10SaveSel==='function'){
+      var origSaveSel52=v10SaveSel;
+      v10SaveSel=function(){origSaveSel52();saveLast52()};
+    }
+    if(typeof setup==='function'){
+      var origSetup52=setup;
+      setup=function(data,from,to,source,region){
+        /* 범위 밖 지역 자료를 열면 setup의 목록 필터가 비지 않게
+           선택을 먼저 그 지역으로 맞춘다(시작 복원 대기 중
+           내장 세종 자료는 제외) */
+        try{
+          var embeddedSejong=String(region)==='36110'
+            &&pendingStart52&&desiredCode52()!=='36110';
+          if(region&&!embeddedSejong&&typeof V10!=='undefined'&&V10&&V10.sel
+            &&!scopeMatch52(V10.sel,region)){
+            var m=(typeof v10Meta==='function')?v10Meta(region):null;
+            if(m){V10.sel.prov=m.prov;V10.sel.city=m.city;V10.sel.gu=m.gu;
+              V10.sel.umd='전체';V10.sel.apt='전체';V10.sel.area='전체';
+              V10.sel.search=''}
+          }
+        }catch(e){}
+        var r=origSetup52(data,from,to,source,region);
+        saveLast52();return r;
+      };
+    }
+    /* setup 뒤 선택 동기화: 선택 범위 안 자료면 범위를 유지하고,
+       범위 밖 자료를 열었을 때만 그 지역으로 따라간다.
+       단, 시작 복원 대기 중 내장 세종 자료로는 덮지 않는다. */
+    if(typeof v10AfterSetup==='function'){
+      v10AfterSetup=function(){
+        if(typeof V10==='undefined'||!V10||!V10.sel)return;
+        if(!V10._loadingCode&&typeof snapshot!=='undefined'&&snapshot){
+          var m=(typeof v10Meta==='function')?v10Meta(snapshot.region):null;
+          var embeddedSejong=String(snapshot.region)==='36110'
+            &&pendingStart52&&desiredCode52()!=='36110';
+          if(m&&!embeddedSejong&&!scopeMatch52(V10.sel,snapshot.region)){
+            V10.sel.prov=m.prov;V10.sel.city=m.city;V10.sel.gu=m.gu;
+            V10.sel.umd='전체';V10.sel.apt='전체';V10.sel.area='전체';
+            V10.sel.search='';v10SaveSel();
+          }
+        }
+        try{v10FillAll()}catch(e){}
+        try{v10UpdateBadges()}catch(e){}
+        try{v10RenderLeader()}catch(e){}
+        try{v10RenderLocal()}catch(e){}
+      };
+    }
+    /* 기존 복원(세종 덮어쓰기)을 시작 지역 복원으로 교체.
+       init6 완료 콜백이 전역 이름으로 다시 부르므로 유효하다. */
+    if(typeof v10RestoreRegion==='function')
+      v10RestoreRegion=function(){restoreStart52()};
+    /* 전국 자료 불러오기가 끝나면 시작 지역을 연다 */
+    if(typeof loadNation11==='function'){
+      var origLoadNation52=loadNation11;
+      loadNation11=async function(onReady,statusFn){
+        var r=await origLoadNation52(onReady,statusFn);
+        if(r)restoreStart52();
+        return r;
+      };
+    }
+    /* 사용자가 직접 지역을 바꾸거나 내장 세종을 열면
+       시작 복원 대기는 취소한다 */
+    document.addEventListener('click',function(e){
+      if(e.target&&e.target.id==='backSejong')pendingStart52=false;
+    },true);
+    ['vProv','vCity','vGu'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.addEventListener('change',function(){
+        pendingStart52=false;
+        setTimeout(saveLast52,0);
+      });
+    });
+
+    /* 시작 선택 결정: 마지막 지역 > 기존 regionState > 서울 영등포구 */
+    var savedLast52=null;
+    try{savedLast52=(typeof readPref==='function')
+      ?readPref('lastRegion52',null):null}catch(e){}
+    if(savedLast52&&savedLast52.code)lastCode52=String(savedLast52.code);
+    var startSel52=(savedLast52&&savedLast52.sel)
+      ||((typeof V10!=='undefined'&&V10)?V10.sel:null);
+    if(typeof V10!=='undefined'&&V10){
+      if(startSel52&&startSel52.prov&&startSel52.prov!=='전체'
+        &&typeof provinces!=='undefined'&&provinces[startSel52.prov]){
+        V10.sel=Object.assign({prov:'전체',city:'전체',gu:'전체',
+          umd:'전체',apt:'전체',area:'전체',search:''},startSel52);
+      }else{
+        V10.sel={prov:'서울특별시',city:'영등포구',gu:'전체',
+          umd:'전체',apt:'전체',area:'전체',search:''};
+        lastCode52='11560';
+      }
+      try{v10FillAll()}catch(e){}
+      if(!V10.sel.prov||V10.sel.prov==='전체'){
+        V10.sel={prov:'서울특별시',city:'영등포구',gu:'전체',
+          umd:'전체',apt:'전체',area:'전체',search:''};
+        lastCode52='11560';
+        try{v10FillAll()}catch(e){}
+      }
+      try{v10SaveSel()}catch(e){}
+      pendingStart52=!!(typeof snapshot!=='undefined'&&snapshot
+        &&String(snapshot.region)!==desiredCode52());
+      restoreStart52();
+      /* 로그인 후 수동 불러오기 등 다른 경로로 전국 자료가
+         준비돼도 시작 지역을 연다(최대 약 15분) */
+      var tries52=0;
+      var timer52=setInterval(function(){
+        tries52++;
+        if(!pendingStart52||tries52>300){clearInterval(timer52);return}
+        restoreStart52();
+      },3000);
+    }
+  }catch(e){console.error('시작 지역 복원 연결 실패',e)}
 
   /* 페이지 전환 연결: 메인 진입 시 지도, 정비사업 탭 표시 */
   try{
